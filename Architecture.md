@@ -68,7 +68,7 @@ while (gs.running) {
   1. Delta Time   — measure ms since last frame → dt (seconds)
   2. Events       — SDL_PollEvent (quit / ESC key)
   3. Update       — player_handle_input → player_update → spiders_update
-                    → water_update → fog_update
+                    → spider collision check → water_update → fog_update
   4. Render       — clear → background → floor tiles → platforms → water
                     → spiders → player → fog → present
 }

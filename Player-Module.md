@@ -19,6 +19,7 @@ per frame (game_loop):
   player_handle_input   ← sample keyboard, set vx / vy / on_ground
   player_update         ← apply gravity, integrate position, collide, animate
   player_render         ← draw the current frame to the renderer
+  player_get_hitbox     ← return physics hitbox used by game_loop for collision
 
 player_cleanup     ← called once from game_cleanup
   └── SDL_DestroyTexture
@@ -225,6 +226,18 @@ SDL_RenderCopyEx(renderer, player->texture, &player->frame, &dst,
 ```
 
 `SDL_RenderCopyEx` is used (instead of `SDL_RenderCopy`) to support horizontal flipping. Angle and center are `0` / `NULL` so no rotation is applied.
+
+> **Invincibility blink:** While `player->hurt_timer > 0`, `player_render` skips every alternate 100 ms window (using `((int)(player->hurt_timer * 10)) % 2`), making the sprite flash to indicate the player cannot be hurt again yet.
+
+---
+
+## Hitbox — `player_get_hitbox`
+
+```c
+SDL_Rect player_get_hitbox(const Player *player);
+```
+
+Returns an `SDL_Rect` representing the player's tightly-inset physics hitbox in logical pixels. The hitbox is smaller than the full 48×48 display frame to exclude transparent padding in the sprite sheet. It is used by `game_loop` for AABB intersection tests against spider enemies.
 
 ---
 

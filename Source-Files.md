@@ -178,6 +178,9 @@ while (gs->running):
   player_handle_input(&gs->player, gs->snd_jump)
   player_update(&gs->player, dt, gs->platforms, gs->platform_count)
   spiders_update(gs->spiders, gs->spider_count, dt)
+  // player-spider AABB collision (with 1.5 s invincibility window)
+  if hurt_timer > 0: hurt_timer -= dt
+  else: for each spider → if SDL_HasIntersection(player_hitbox, spider_rect): hurt_timer = 1.5
   water_update(&gs->water, dt)
   fog_update(&gs->fog, dt)
 
@@ -260,6 +263,7 @@ Values map directly to the sprite sheet **row index** via the `ANIM_ROW[]` table
 | `anim_frame_index` | `int` | Current frame within the animation |
 | `anim_timer_ms` | `Uint32` | Accumulated ms in the current frame |
 | `facing_left` | `int` | `1` = flip sprite horizontally |
+| `hurt_timer` | `float` | Seconds of invincibility remaining; `0` = normal |
 | `frame` | `SDL_Rect` | Source rect cut from the sprite sheet |
 | `texture` | `SDL_Texture *` | GPU handle to `Player.png` |
 
@@ -270,6 +274,7 @@ void player_init(Player *player, SDL_Renderer *renderer);
 void player_handle_input(Player *player, Mix_Chunk *snd_jump);
 void player_update(Player *player, float dt, const Platform *platforms, int platform_count);
 void player_render(Player *player, SDL_Renderer *renderer);
+SDL_Rect player_get_hitbox(const Player *player);
 void player_cleanup(Player *player);
 ```
 
