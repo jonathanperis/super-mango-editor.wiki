@@ -13,7 +13,7 @@ All audio files live in the `sounds/` directory. SDL2_mixer handles both short s
 | File | Type | Used By | Description |
 |------|------|---------|-------------|
 | `jump.wav` | `Mix_Chunk` | `gs->snd_jump` | Played on Space press when `on_ground == 1` |
-| `water-ambience.mp3` | `Mix_Music` | `gs->music` | Background ambient loop, volume ~10% |
+| `water-ambience.ogg` | `Mix_Music` | `gs->music` | Background ambient loop, volume ~10% |
 
 ---
 
@@ -38,7 +38,7 @@ All audio files live in the `sounds/` directory. SDL2_mixer handles both short s
 
 | File | Suggested Use |
 |------|---------------|
-| `water-ambience.mp3` | ✅ In use — ambient background loop |
+| `water-ambience.ogg` | ✅ In use — ambient background loop |
 | `spider-attack.mp3` | Tense combat / chase music |
 | `swinging-axe.mp3` | Trap-heavy stage music |
 

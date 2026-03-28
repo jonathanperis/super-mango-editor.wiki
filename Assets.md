@@ -15,8 +15,13 @@ All visual assets live in the `assets/` directory. They are PNG files (loaded vi
 | File | Used By | Description |
 |------|---------|-------------|
 | `Forest_Background_0.png` | `game.c` (`gs->background`) | Full-canvas background, stretched to 400×300 |
-| `Grass_Tileset.png` | `game.c` (`gs->floor_tile`) | 48×48 tile, repeated across `FLOOR_Y` to form the floor |
+| `Grass_Tileset.png` | `game.c` (`gs->floor_tile`) | 48×48 tile, 9-slice rendered across `FLOOR_Y` to form the floor |
+| `Grass_Oneway.png` | `game.c` (`gs->platform_tex`) | 48×48 tile, 9-slice rendered as one-way platform pillars |
 | `Player.png` | `player.c` (`player->texture`) | 192×288 sprite sheet, 4 cols × 6 rows, 48×48 frames |
+| `Water.png` | `water.c` (`water->texture`) | 384×64 sprite sheet, 8 frames of 48×64 with 16×31 art crop |
+| `Spider_1.png` | `game.c` (`gs->spider_tex`) | 192×48 sprite sheet, 4 frames of 48×48 with 10 px art band |
+| `Sky_Background_1.png` | `fog.c` (`fog->textures[0]`) | Fog overlay layer, semi-transparent sliding effect |
+| `Sky_Background_2.png` | `fog.c` (`fog->textures[1]`) | Fog overlay layer, semi-transparent sliding effect |
 
 ---
 
@@ -59,8 +64,8 @@ These are included in `assets/` and ready for future use in platformer levels.
 |------|-------------|
 | `Forest_Background_0.png` | ✅ In use — forest scene |
 | `Sky_Background_0.png` | Sky gradient, layer 0 |
-| `Sky_Background_1.png` | Sky gradient, layer 1 (parallax) |
-| `Sky_Background_2.png` | Sky gradient, layer 2 (parallax) |
+| `Sky_Background_1.png` | ✅ In use — fog overlay texture |
+| `Sky_Background_2.png` | ✅ In use — fog overlay texture |
 | `Castle_Background_0.png` | Castle/dungeon interior background |
 | `Clouds.png` | Decorative cloud layer |
 
@@ -68,8 +73,8 @@ These are included in `assets/` and ready for future use in platformer levels.
 
 | File | Description |
 |------|-------------|
-| `Grass_Tileset.png` | ✅ In use — standard grass floor tile (48×48) |
-| `Grass_Oneway.png` | One-way passable grass platform |
+| `Grass_Tileset.png` | ✅ In use — 9-slice floor tile (48×48) |
+| `Grass_Oneway.png` | ✅ In use — one-way platform pillar tile |
 | `Grass_Rock_Tileset.png` | Grass + rock mixed tileset |
 | `Grass_Rock_Oneway.png` | One-way rock platform |
 | `Brick_Tileset.png` | Brick wall / platform tile |
@@ -84,7 +89,7 @@ These are included in `assets/` and ready for future use in platformer levels.
 | `Rails.png` | Rail / cart track |
 | `Rope.png` | Rope (climbable) |
 | `Vine.png` | Vine (climbable) |
-| `Water.png` | Water surface tile |
+| `Water.png` | ✅ In use — animated water surface strip |
 | `Lava.png` | Lava hazard tile |
 
 ### Collectibles
@@ -106,7 +111,7 @@ These are included in `assets/` and ready for future use in platformer levels.
 | `Bird_2.png` | Bird enemy, variant 2 |
 | `Fish_1.png` | Fish enemy, variant 1 |
 | `Fish_2.png` | Fish enemy, variant 2 |
-| `Spider_1.png` | Spider enemy, variant 1 |
+| `Spider_1.png` | ✅ In use — ground patrol spider enemy |
 | `Spider_2.png` | Spider enemy, variant 2 |
 
 ### Hazards / Traps

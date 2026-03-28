@@ -245,13 +245,13 @@ Always draw in painter's algorithm order (back to front):
 
 ```
 1. Background        (Forest_Background_0.png)
-2. Background layers (parallax clouds, etc. — future)
-3. Platforms / tiles (Grass_Tileset.png at FLOOR_Y)
-4. Collectibles      (coins, stars)
-5. Enemies
-6. Player
-7. Hazards           (flames, saws — may be above player)
-8. HUD / UI          (always on top)
+2. Floor tiles       (Grass_Tileset.png 9-slice at FLOOR_Y)
+3. Platforms         (Grass_Oneway.png 9-slice pillar stacks)
+4. Water             (Water.png animated scrolling strip)
+5. Enemies           (Spider_1.png ground patrol)
+6. Player            (Player.png animated sprite)
+7. Fog / Overlays    (Sky_Background sliding layers)
+8. HUD / UI          (always on top — future)
 ```
 
 ---

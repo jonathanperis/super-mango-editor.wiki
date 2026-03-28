@@ -88,10 +88,10 @@ if (player->on_ground && keys[SDL_SCANCODE_SPACE]) {
 ## Physics — `player_update`
 
 ```c
-void player_update(Player *player, float dt);
+void player_update(Player *player, float dt, const Platform *platforms, int platform_count);
 ```
 
-`dt` is the time in **seconds** since the last frame (e.g. `0.016` for 60 FPS). Multiplying speed by `dt` makes movement frame-rate independent.
+`dt` is the time in **seconds** since the last frame (e.g. `0.016` for 60 FPS). Multiplying speed by `dt` makes movement frame-rate independent. The `platforms` array and `platform_count` are used to resolve one-way platform landings in addition to the main floor collision.
 
 ### Gravity
 

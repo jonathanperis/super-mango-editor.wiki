@@ -23,19 +23,29 @@ main()
   │     ├── SDL_CreateWindow  → gs.window
   │     ├── SDL_CreateRenderer → gs.renderer
   │     ├── SDL_RenderSetLogicalSize(GAME_W, GAME_H)
-  │     ├── IMG_LoadTexture → gs.background   (Forest_Background_0.png)
-  │     ├── IMG_LoadTexture → gs.floor_tile   (Grass_Tileset.png)
-  │     ├── Mix_LoadWAV     → gs.snd_jump     (jump.wav)
-  │     ├── Mix_LoadMUS     → gs.music        (water-ambience.mp3)
-  │     ├── Mix_PlayMusic(-1)                 (loop forever, 10% volume)
-  │     └── player_init(&gs.player, gs.renderer)
+  │     ├── IMG_LoadTexture → gs.background    (Forest_Background_0.png)
+  │     ├── IMG_LoadTexture → gs.floor_tile    (Grass_Tileset.png)
+  │     ├── IMG_LoadTexture → gs.platform_tex  (Grass_Oneway.png)
+  │     ├── platforms_init(gs.platforms, &gs.platform_count)
+  │     ├── water_init(&gs.water, gs.renderer)  (Water.png)
+  │     ├── IMG_LoadTexture → gs.spider_tex    (Spider_1.png)
+  │     ├── spiders_init(gs.spiders, &gs.spider_count)
+  │     ├── Mix_LoadWAV     → gs.snd_jump      (jump.wav)
+  │     ├── Mix_LoadMUS     → gs.music         (water-ambience.ogg)
+  │     ├── Mix_PlayMusic(-1)                  (loop forever, 10% volume)
+  │     ├── player_init(&gs.player, gs.renderer)
+  │     └── fog_init(&gs.fog, gs.renderer)     (Sky_Background_1/2.png)
   │
   ├── game_loop(&gs)          ← see Game Loop section below
   │
   └── game_cleanup(&gs)       ← reverse init order
+        ├── fog_cleanup
         ├── player_cleanup
         ├── Mix_HaltMusic + Mix_FreeMusic
         ├── Mix_FreeChunk (snd_jump)
+        ├── water_cleanup
+        ├── SDL_DestroyTexture (spider_tex)
+        ├── SDL_DestroyTexture (platform_tex)
         ├── SDL_DestroyTexture (floor_tile)
         ├── SDL_DestroyTexture (background)
         ├── SDL_DestroyRenderer
@@ -57,8 +67,10 @@ The loop runs at **60 FPS**, capped via VSync + a manual `SDL_Delay` fallback. E
 while (gs.running) {
   1. Delta Time   — measure ms since last frame → dt (seconds)
   2. Events       — SDL_PollEvent (quit / ESC key)
-  3. Update       — player_handle_input → player_update
-  4. Render       — clear → background → floor tiles → player → present
+  3. Update       — player_handle_input → player_update → spiders_update
+                    → water_update → fog_update
+  4. Render       — clear → background → floor tiles → platforms → water
+                    → spiders → player → fog → present
 }
 ```
 
@@ -77,8 +89,12 @@ All velocities are expressed in **pixels per second**. Multiplying by `dt` (seco
 | Layer | What | How |
 |-------|------|-----|
 | 1 | Background | `Forest_Background_0.png` stretched to 400×300 |
-| 2 | Floor | `Grass_Tileset.png` (48×48) tiled across `GAME_W` at `FLOOR_Y` |
-| 3 | Player | Animated sprite sheet, sorted on top |
+| 2 | Floor | `Grass_Tileset.png` 9-slice tiled across `GAME_W` at `FLOOR_Y` |
+| 3 | Platforms | `Grass_Oneway.png` 9-slice tiled pillar stacks |
+| 4 | Water | `Water.png` animated scrolling strip at the bottom |
+| 5 | Spiders | `Spider_1.png` animated patrol enemies on the ground |
+| 6 | Player | Animated sprite sheet, drawn on top of environment |
+| 7 | Fog | `Sky_Background_1/2.png` semi-transparent sliding overlay |
 
 ---
 
@@ -115,16 +131,24 @@ typedef struct {
     SDL_Renderer *renderer;    // GPU drawing context
     SDL_Texture  *background;  // Forest background image (GPU)
     SDL_Texture  *floor_tile;  // Grass tile image (GPU)
+    SDL_Texture  *platform_tex; // Shared tile for platform pillars (GPU)
+    SDL_Texture  *spider_tex;  // Shared texture for all spiders (GPU)
     Mix_Chunk    *snd_jump;    // Jump sound effect (WAV)
-    Mix_Music    *music;       // Background music stream (MP3)
+    Mix_Music    *music;       // Background music stream (OGG)
     Player        player;      // Player data — stored by value
+    Platform      platforms[MAX_PLATFORMS]; // One-way pillar definitions
+    int           platform_count;          // How many platforms are active
+    Water         water;       // Animated water strip at the bottom
+    FogSystem     fog;         // Atmospheric fog overlay — topmost layer
+    Spider        spiders[MAX_SPIDERS]; // Ground-patrol enemy instances
+    int           spider_count;         // Number of active spiders
     int           running;     // Loop flag: 1 = keep going, 0 = quit
 } GameState;
 ```
 
 **Key design decisions:**
 
-- `Player` is **embedded by value**, not a pointer. This avoids a heap allocation and keeps the struct self-contained.
+- `Player` is **embedded by value**, not a pointer. This avoids a heap allocation and keeps the struct self-contained. The same applies to `Platform`, `Water`, `FogSystem`, and `Spider` arrays.
 - Every pointer is set to `NULL` after freeing, making accidental double-frees safe.
 - Initialised with `GameState gs = {0}` so every field starts as `0` / `NULL`.
 

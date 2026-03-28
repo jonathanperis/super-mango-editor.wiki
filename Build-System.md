@@ -65,6 +65,7 @@ make
 1. Creates `out/` directory if it does not exist
 2. Compiles each `src/*.c` → `src/*.o`
 3. Links all `.o` files → `out/super-mango`
+4. Ad-hoc code signs the binary with `codesign --force --sign - $@` (required on macOS Apple Silicon to avoid `Killed: 9` errors)
 
 ### `make run`
 
@@ -179,5 +180,9 @@ src/
 ├── main.o
 ├── game.o
 ├── player.o
+├── platform.o
+├── water.o
+├── spider.o
+├── fog.o
 └── (any new .o files)
 ```

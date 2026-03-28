@@ -134,3 +134,50 @@ static const int ANIM_ROW[4]         = { 0,   1,   2,   3   };
 | `GAME_H - TILE_SIZE` | `252` | `FLOOR_Y` |
 | `FLOOR_Y - FRAME_H + FLOOR_SINK` | `220` | Player start / floor snap Y |
 | `GAME_W / TILE_SIZE` | `≈8.3` | Tiles needed to fill the floor |
+| `WATER_FRAMES × WATER_ART_W` | `128` | `WATER_PERIOD` — seamless repeat distance |
+
+---
+
+## `platform.h` Constants
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `MAX_PLATFORMS` | `8` | Maximum number of platforms in the game |
+
+---
+
+## `water.h` Constants
+
+| Constant | Value | Type | Description |
+|----------|-------|------|-------------|
+| `WATER_FRAMES` | `8` | `int` | Total animation frames in `Water.png` |
+| `WATER_FRAME_W` | `48` | `int` | Full slot width per frame in the sheet (px) |
+| `WATER_ART_DX` | `16` | `int` | Left offset to visible art within each slot |
+| `WATER_ART_W` | `16` | `int` | Width of actual art pixels per frame |
+| `WATER_ART_Y` | `17` | `int` | First visible row within each frame |
+| `WATER_ART_H` | `31` | `int` | Height of visible art pixels |
+| `WATER_PERIOD` | `128` | `int` | Pattern repeat distance: `WATER_FRAMES × WATER_ART_W` |
+| `WATER_SCROLL_SPEED` | `40.0f` | `float` | Rightward scroll speed (px/s) |
+
+---
+
+## `spider.h` Constants
+
+| Constant | Value | Type | Description |
+|----------|-------|------|-------------|
+| `MAX_SPIDERS` | `4` | `int` | Maximum simultaneous spider enemies |
+| `SPIDER_FRAMES` | `4` | `int` | Animation frames in `Spider_1.png` |
+| `SPIDER_FRAME_W` | `48` | `int` | Width of one frame slot in the sheet (px) |
+| `SPIDER_ART_Y` | `22` | `int` | First visible row within each frame slot |
+| `SPIDER_ART_H` | `10` | `int` | Height of visible art (rows 22–31) |
+| `SPIDER_SPEED` | `50.0f` | `float` | Walk speed (px/s) |
+| `SPIDER_FRAME_MS` | `150` | `int` | Milliseconds each animation frame is held |
+
+---
+
+## `fog.h` Constants
+
+| Constant | Value | Type | Description |
+|----------|-------|------|-------------|
+| `FOG_TEX_COUNT` | `2` | `int` | Number of fog texture assets in rotation |
+| `FOG_MAX` | `4` | `int` | Maximum concurrent fog instances |

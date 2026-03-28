@@ -2,7 +2,7 @@
 
 > A 2D pixel art platformer written in **C11 + SDL2**, targeting macOS (Apple Silicon) but buildable on Linux and Windows.
 
-Super Mango is an intentionally minimal, heavily-commented game project designed as a **learning resource** for C + SDL2 game development. The player runs and jumps through a forest stage, with smooth delta-time physics and sprite sheet animation.
+Super Mango is an intentionally minimal, heavily-commented game project designed as a **learning resource** for C + SDL2 game development. The player runs and jumps through a forest stage with one-way platforms, animated water, patrolling spider enemies, and atmospheric fog, with smooth delta-time physics and sprite sheet animation.
 
 ---
 
@@ -53,13 +53,21 @@ See [Build System](Build-System) for Linux and Windows instructions.
 
 ```
 super-mango-game/
-├── Makefile                ← Build system
+├── Makefile                ← Build system (ad-hoc codesign on macOS)
 ├── assets/                 ← PNG sprite sheets, tilesets, font
-├── sounds/                 ← .wav / .mp3 sound effects and music
+├── sounds/                 ← .wav / .ogg sound effects and music
 └── src/
     ├── main.c              ← SDL subsystem init/teardown, entry point
     ├── game.h              ← GameState struct + shared constants
     ├── game.c              ← Window, renderer, background, game loop
     ├── player.h            ← Player struct + function declarations
-    └── player.c            ← Player input, physics, animation, render
+    ├── player.c            ← Player input, physics, animation, render
+    ├── platform.h          ← Platform struct + MAX_PLATFORMS constant
+    ├── platform.c          ← One-way platform init and 9-slice render
+    ├── water.h             ← Water struct + animation constants
+    ├── water.c             ← Animated water strip: init, scroll, render
+    ├── spider.h            ← Spider struct + patrol constants
+    ├── spider.c            ← Spider enemy patrol, animation, render
+    ├── fog.h               ← FogSystem struct + instance pool
+    └── fog.c               ← Fog overlay: init, slide, spawn, render
 ```
