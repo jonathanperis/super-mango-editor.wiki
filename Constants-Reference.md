@@ -56,7 +56,18 @@ The floor is drawn by repeating the 48×48 grass tile from `x=0` to `x=GAME_W` a
 
 Every frame while airborne: `player->vy += GRAVITY * dt`.
 
-At 60 FPS (`dt ≈ 0.016s`) gravity adds ~12.8 px/s per frame. The jump impulse (`-399.0f` px/s) produces an arc that peaks in ~0.5 s and lands in ~1 s.
+At 60 FPS (`dt ≈ 0.016s`) gravity adds ~12.8 px/s per frame. The jump impulse (`-500.0f` px/s) produces an arc that peaks in ~0.625 s and lands in ~1.25 s.
+
+### Camera
+
+| Constant | Value | Type | Description |
+|----------|-------|------|-------------|
+| `WORLD_W` | `1600` | `int` | Total logical level width (4 × GAME_W) |
+| `CAM_LOOKAHEAD` | `40` | `int` | Forward-look offset in px added in the player's facing direction |
+| `CAM_SMOOTHING` | `8.0f` | `float` | Lerp speed factor (per second); higher = snappier follow |
+| `CAM_SNAP_THRESHOLD` | `0.5f` | `float` | Sub-pixel distance at which the camera snaps exactly to target |
+
+`WORLD_W` defines the full scrollable level width. The visible canvas is always `GAME_W` (400 px); the `Camera` struct tracks the left edge of the viewport in world coordinates.
 
 ---
 
@@ -108,7 +119,7 @@ static const int ANIM_ROW[4]         = { 0,   1,   2,   3   };
 | Value | Location | Description |
 |-------|----------|-------------|
 | `160.0f` | `player_init` | `player->speed` — horizontal max speed (px/s) |
-| `-399.0f` | `player_handle_input` | Jump vertical impulse (upward, px/s) |
+| `-500.0f` | `player_handle_input` | Jump vertical impulse (upward, px/s) |
 
 ---
 
@@ -181,3 +192,28 @@ static const int ANIM_ROW[4]         = { 0,   1,   2,   3   };
 |----------|-------|------|-------------|
 | `FOG_TEX_COUNT` | `2` | `int` | Number of fog texture assets in rotation |
 | `FOG_MAX` | `4` | `int` | Maximum concurrent fog instances |
+
+---
+
+## `coin.h` Constants
+
+| Constant | Value | Type | Description |
+|----------|-------|------|-------------|
+| `MAX_COINS` | `24` | `int` | Maximum simultaneous coins on screen |
+| `COIN_DISPLAY_W` | `16` | `int` | Render width in logical pixels |
+| `COIN_DISPLAY_H` | `16` | `int` | Render height in logical pixels |
+| `COIN_SCORE` | `100` | `int` | Score awarded per coin collected |
+| `COINS_PER_HEART` | `3` | `int` | Coins needed to restore one heart |
+
+---
+
+## `hud.h` Constants
+
+| Constant | Value | Type | Description |
+|----------|-------|------|-------------|
+| `MAX_HEARTS` | `3` | `int` | Maximum hearts the player can have |
+| `DEFAULT_LIVES` | `3` | `int` | Lives the player starts with |
+| `HUD_MARGIN` | `4` | `int` | Pixel margin from screen edges |
+| `HUD_HEART_SIZE` | `12` | `int` | Display size of each heart icon (px) |
+| `HUD_HEART_GAP` | `2` | `int` | Horizontal gap between heart icons (px) |
+| `HUD_ICON_SIZE` | `48` | `int` | Display size of the player icon (px) |
