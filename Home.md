@@ -2,7 +2,7 @@
 
 > A 2D pixel art platformer written in **C11 + SDL2**, targeting macOS (Apple Silicon) but buildable on Linux and Windows.
 
-Super Mango is an intentionally minimal, heavily-commented game project designed as a **learning resource** for C + SDL2 game development. The player runs and jumps through a forest stage with one-way platforms, animated water, patrolling spider enemies, and atmospheric fog, with smooth delta-time physics and sprite sheet animation.
+Super Mango is an intentionally minimal, heavily-commented game project designed as a **learning resource** for C + SDL2 game development. The player runs and jumps through a multi-layer parallax forest stage with one-way platforms, collectible coins, vine decorations, animated water, patrolling spider enemies, jumping fish enemies, and atmospheric fog, with smooth delta-time physics, a scrolling camera, and sprite sheet animation.
 
 ---
 
@@ -70,8 +70,14 @@ super-mango-game/
     ├── spider.c            ← Spider enemy patrol, animation, render
     ├── fog.h               ← FogSystem struct + instance pool
     ├── fog.c               ← Fog overlay: init, slide, spawn, render
+    ├── parallax.h          ← ParallaxSystem struct + PARALLAX_MAX_LAYERS constant
+    ├── parallax.c          ← Multi-layer scrolling background: init, tiled render, cleanup
     ├── coin.h              ← Coin struct + constants (MAX_COINS, COIN_SCORE, …)
     ├── coin.c              ← Coin placement, AABB collection, render
+    ├── vine.h              ← VineDecor struct + MAX_VINES / VINE_W / VINE_H constants
+    ├── vine.c              ← Static vine decoration: init and render
+    ├── fish.h              ← Fish struct + patrol / jump / animation constants
+    ├── fish.c              ← Jumping fish enemy: patrol, random jump arcs, render
     ├── hud.h               ← Hud struct (font + star texture) + HUD constants
     └── hud.c               ← HUD renderer: hearts, lives counter, score text
 ```

@@ -14,13 +14,20 @@ All visual assets live in the `assets/` directory. They are PNG files (loaded vi
 
 | File | Used By | Description |
 |------|---------|-------------|
-| `Forest_Background_0.png` | `game.c` (`gs->background`) | Full-canvas background, stretched to 400×300 |
+| `Parallax/sky.png` | `parallax.c` (layer 0, speed 0.00) | Static sky gradient backdrop |
+| `Parallax/clouds_bg.png` | `parallax.c` (layer 1, speed 0.08) | Background cloud layer, slow scroll |
+| `Parallax/glacial_mountains.png` | `parallax.c` (layer 2, speed 0.15) | Distant mountains |
+| `Parallax/clouds_mg_3.png` | `parallax.c` (layer 3, speed 0.25) | Midground cloud layer 3 |
+| `Parallax/clouds_mg_2.png` | `parallax.c` (layer 4, speed 0.38) | Midground cloud layer 2 |
+| `Parallax/clouds_mg_1.png` | `parallax.c` (layer 5, speed 0.50) | Foreground cloud layer |
 | `Grass_Tileset.png` | `game.c` (`gs->floor_tile`) | 48×48 tile, 9-slice rendered across `FLOOR_Y` to form the floor |
 | `Grass_Oneway.png` | `game.c` (`gs->platform_tex`) | 48×48 tile, 9-slice rendered as one-way platform pillars |
 | `Player.png` | `player.c` (`player->texture`) | 192×288 sprite sheet, 4 cols × 6 rows, 48×48 frames |
 | `Water.png` | `water.c` (`water->texture`) | 384×64 sprite sheet, 8 frames of 48×64 with 16×31 art crop |
 | `Spider_1.png` | `game.c` (`gs->spider_tex`) | 192×48 sprite sheet, 4 frames of 48×48 with 10 px art band |
 | `Coin.png` | `coin.c` (`gs->coin_tex`) | 16×16 coin collectible sprite |
+| `Vine.png` | `vine.c` (`gs->vine_tex`) | 16×48 single-frame plant sprite for static scenery |
+| `Fish_2.png` | `fish.c` (`gs->fish_tex`) | 96×48 sprite sheet, 2 frames of 48×48 (swim animation) |
 | `Sky_Background_1.png` | `fog.c` (`fog->textures[0]`) | Fog overlay layer, semi-transparent sliding effect |
 | `Sky_Background_2.png` | `fog.c` (`fog->textures[1]`) | Fog overlay layer, semi-transparent sliding effect |
 | `Stars_Ui.png` | `hud.c` (`hud->star_tex`) | Heart/health indicator icon used in the HUD |
@@ -65,7 +72,7 @@ These are included in `assets/` and ready for future use in platformer levels.
 
 | File | Description |
 |------|-------------|
-| `Forest_Background_0.png` | ✅ In use — forest scene |
+| `Forest_Background_0.png` | Forest scene (not currently in use) |
 | `Sky_Background_0.png` | Sky gradient, layer 0 |
 | `Sky_Background_1.png` | ✅ In use — fog overlay texture |
 | `Sky_Background_2.png` | ✅ In use — fog overlay texture |
@@ -91,7 +98,7 @@ These are included in `assets/` and ready for future use in platformer levels.
 | `Ladder.png` | Climbable ladder |
 | `Rails.png` | Rail / cart track |
 | `Rope.png` | Rope (climbable) |
-| `Vine.png` | Vine (climbable) |
+| `Vine.png` | ✅ In use — `vine.c` static scenery decoration |
 | `Water.png` | ✅ In use — animated water surface strip |
 | `Lava.png` | Lava hazard tile |
 
@@ -113,7 +120,7 @@ These are included in `assets/` and ready for future use in platformer levels.
 | `Bird_1.png` | Bird enemy, variant 1 |
 | `Bird_2.png` | Bird enemy, variant 2 |
 | `Fish_1.png` | Fish enemy, variant 1 |
-| `Fish_2.png` | Fish enemy, variant 2 |
+| `Fish_2.png` | ✅ In use — `fish.c` jumping water enemy |
 | `Spider_1.png` | ✅ In use — ground patrol spider enemy |
 | `Spider_2.png` | Spider enemy, variant 2 |
 
