@@ -1,1 +1,1 @@
-Made with ❤️ by Claude Code | [Peris Studio](https://jonathanperis.github.io/)
+Made with ❤️ by Claude Code | [Jonathan Peris](https://jonathanperis.github.io/)
