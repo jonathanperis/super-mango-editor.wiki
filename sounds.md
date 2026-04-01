@@ -1,6 +1,6 @@
 # Sounds
 
-← [Home](home)
+[← Home](home)
 
 ---
 

@@ -1,6 +1,6 @@
 # Player Module
 
-← [Home](home)
+[← Home](home)
 
 ---
 
@@ -30,7 +30,7 @@ player_cleanup     ← called once from game_cleanup
 
 ---
 
-## Initialization — `player_init`
+## Initialization -- `player_init`
 
 ```c
 void player_init(Player *player, SDL_Renderer *renderer);
@@ -38,8 +38,8 @@ void player_init(Player *player, SDL_Renderer *renderer);
 
 | Action | Detail |
 |--------|--------|
-| Load texture | `IMG_LoadTexture(renderer, "assets/player.png")` — 192×288 sheet |
-| Frame rect | `{x=0, y=0, w=48, h=48}` — first cell (row 0, col 0) |
+| Load texture | `IMG_LoadTexture(renderer, "assets/player.png")` -- 192x288 sheet |
+| Frame rect | `{x=0, y=0, w=48, h=48}` -- first cell (row 0, col 0) |
 | Display size | `w = h = 48` px (logical coordinates) |
 | Start position | On pillar 0: `x = 80.0f + (TILE_SIZE - 48) / 2.0f` = `80` |
 | Start Y | `FLOOR_Y - 2*TILE_SIZE + 16 - 48 + FLOOR_SINK` = `172` (on top of 2-high pillar) |
@@ -48,11 +48,11 @@ void player_init(Player *player, SDL_Renderer *renderer);
 | `on_ground` | `1` (starts on the floor) |
 | Animation | `ANIM_IDLE`, frame 0, facing right |
 
-**`FLOOR_SINK = 16`:** The sprite sheet has transparent padding at the bottom of each 48×48 frame. Sinking 16 px makes the character's feet visually rest on the grass, even though the physics edge (`y + h`) is 16 px above `FLOOR_Y`.
+**`FLOOR_SINK = 16`:** The sprite sheet has transparent padding at the bottom of each 48x48 frame. Sinking 16 px makes the character's feet visually rest on the grass, even though the physics edge (`y + h`) is 16 px above `FLOOR_Y`.
 
 ---
 
-## Input — `player_handle_input`
+## Input -- `player_handle_input`
 
 ```c
 void player_handle_input(Player *player, Mix_Chunk *snd_jump,
@@ -62,7 +62,7 @@ void player_handle_input(Player *player, Mix_Chunk *snd_jump,
                          const RopeDecor *ropes, int rope_count);
 ```
 
-Called **once per frame** before `player_update`. Uses `SDL_GetKeyboardState` to read the instantaneous keyboard state (held keys), not events. This gives smooth, continuous movement. The `ctrl` parameter is the active gamepad handle; pass `NULL` when no controller is connected — keyboard input still works normally. The `vines`, `ladders`, and `ropes` arrays are used for climbable grab detection when the player presses UP.
+Called **once per frame** before `player_update`. Uses `SDL_GetKeyboardState` to read the instantaneous keyboard state (held keys), not events. This gives smooth, continuous movement. The `ctrl` parameter is the active gamepad handle; pass `NULL` when no controller is connected -- keyboard input still works normally. The `vines`, `ladders`, and `ropes` arrays are used for climbable grab detection when the player presses UP.
 
 ### Key Bindings
 
@@ -72,11 +72,11 @@ Called **once per frame** before `player_update`. Uses `SDL_GetKeyboardState` to
 | Right Arrow / D | Move right (`vx += speed`), `facing_left = 0` |
 | Up Arrow / W | Grab nearest vine / climb up on vine |
 | Down Arrow / S | Climb down on vine |
-| D-Pad `←` / `→` | Move left / right (gamepad) |
-| D-Pad `↑` / `↓` | Grab vine / climb up / climb down (gamepad) |
+| D-Pad left / right | Move left / right (gamepad) |
+| D-Pad up / down | Grab vine / climb up / climb down (gamepad) |
 | Left analog stick (X-axis) | Move left / right (dead-zone: 8000 / 32767) |
 | Left analog stick (Y-axis) | Climb up / down on vine (gamepad) |
-| Space | Jump (`-325` px/s impulse — ground and vine dismount) |
+| Space | Jump (`-325` px/s impulse -- ground and vine dismount) |
 | `A` button / Cross (gamepad) | Jump |
 | ESC | Quit (handled in `game_loop`, not here) |
 | `Start` button (gamepad) | Quit (handled in `game_loop`, not here) |
@@ -102,7 +102,7 @@ if (player->on_ground && want_jump) {
 
 ### Vine Climbing
 
-When the player presses UP (and is not holding Space), the input handler searches for the nearest vine within grab range (`VINE_W + 2 × VINE_GRAB_PAD = 24 px` wide). If found:
+When the player presses UP (and is not holding Space), the input handler searches for the nearest vine within grab range (`VINE_W + 2 x VINE_GRAB_PAD = 24 px` wide). If found:
 
 1. `player->on_vine = 1`, `player->vine_index` is set to the vine's index.
 2. The player snaps horizontally to centre on the vine.
@@ -114,11 +114,11 @@ When the player presses UP (and is not holding Space), the input handler searche
 
 ### Horizontal velocity reset
 
-`player->vx` is reset to `0.0f` at the start of each call. The player stops instantly when no horizontal key is held — no friction/deceleration is applied in the current MVP.
+`player->vx` is reset to `0.0f` at the start of each call. The player stops instantly when no horizontal key is held -- no friction/deceleration is applied in the current MVP.
 
 ---
 
-## Physics — `player_update`
+## Physics -- `player_update`
 
 ```c
 void player_update(Player *player, float dt,
@@ -140,7 +140,7 @@ void player_update(Player *player, float dt,
 
 - `*out_bounce_idx` is set to the bouncepad index if the player lands on one; callers initialise to `-1`.
 - `*out_fp_landed_idx` is set to the float platform index if the player lands on one; used to drive the crumble timer and nudge the player along with moving rail platforms.
-- `prev_fp_landed_idx` is the float platform the player was standing on last frame — needed for the "stay on" check when a platform moves upward.
+- `prev_fp_landed_idx` is the float platform the player was standing on last frame -- needed for the "stay on" check when a platform moves upward.
 
 ### Gravity
 
@@ -197,7 +197,7 @@ Stops upward movement when the physics top edge (`y + PHYS_PAD_TOP`) hits the ca
 
 ---
 
-## Animation — `player_animate` (static)
+## Animation -- `player_animate` (static)
 
 Called at the end of `player_update`. Selects the correct `AnimState` based on physics state, advances the frame timer, and updates `player->frame` (the source rect cutting into the sprite sheet).
 
@@ -220,11 +220,11 @@ if (player->on_vine) {
 |-----------|---------------|
 | Climbing a vine (`on_vine == 1`) | `ANIM_CLIMB` |
 | Airborne + moving up (`vy < 0`) | `ANIM_JUMP` |
-| Airborne + moving down (`vy ≥ 0`) | `ANIM_FALL` |
+| Airborne + moving down (`vy >= 0`) | `ANIM_FALL` |
 | On ground + horizontal velocity | `ANIM_WALK` |
 | On ground + no movement | `ANIM_IDLE` |
 
-> **Climb freeze:** When `ANIM_CLIMB` is active but the player has zero vertical velocity (stationary on vine), the animation timer is paused — the climb sprite holds its current frame.
+> **Climb freeze:** When `ANIM_CLIMB` is active but the player has zero vertical velocity (stationary on vine), the animation timer is paused -- the climb sprite holds its current frame.
 
 ### Frame Timer
 
@@ -252,13 +252,13 @@ Leftover time carries into the next frame to keep animation speed accurate acros
 ### Source Rect Update
 
 ```c
-player->frame.x = player->anim_frame_index * FRAME_W;   // col × 48
-player->frame.y = ANIM_ROW[player->anim_state]  * FRAME_H;  // row × 48
+player->frame.x = player->anim_frame_index * FRAME_W;   // col x 48
+player->frame.y = ANIM_ROW[player->anim_state]  * FRAME_H;  // row x 48
 ```
 
 ---
 
-## Rendering — `player_render`
+## Rendering -- `player_render`
 
 ```c
 void player_render(Player *player, SDL_Renderer *renderer, int cam_x);
@@ -288,21 +288,21 @@ SDL_RenderCopyEx(renderer, player->texture, &player->frame, &dst,
 
 `SDL_RenderCopyEx` is used (instead of `SDL_RenderCopy`) to support horizontal flipping. Angle and center are `0` / `NULL` so no rotation is applied.
 
-> **Invincibility blink:** While `player->hurt_timer > 0`, `player_render` converts the remaining time into a 100 ms cadence — `interval = (int)(player->hurt_timer * 1000.0f) / 100`. On odd intervals the function returns early, skipping the draw call and making the sprite flash to indicate temporary invincibility.
+> **Invincibility blink:** While `player->hurt_timer > 0`, `player_render` converts the remaining time into a 100 ms cadence -- `interval = (int)(player->hurt_timer * 1000.0f) / 100`. On odd intervals the function returns early, skipping the draw call and making the sprite flash to indicate temporary invincibility.
 
 ---
 
-## Hitbox — `player_get_hitbox`
+## Hitbox -- `player_get_hitbox`
 
 ```c
 SDL_Rect player_get_hitbox(const Player *player);
 ```
 
-Returns an `SDL_Rect` representing the player's tightly-inset physics hitbox in logical pixels. The hitbox is smaller than the full 48×48 display frame to exclude transparent padding in the sprite sheet. It is used by `game_loop` for AABB intersection tests against spider enemies.
+Returns an `SDL_Rect` representing the player's tightly-inset physics hitbox in logical pixels. The hitbox is smaller than the full 48x48 display frame to exclude transparent padding in the sprite sheet. It is used by `game_loop` for AABB intersection tests against spider enemies.
 
 | Inset | Constant | Value | Effect |
 |-------|----------|-------|--------|
-| Left & Right | `PHYS_PAD_X` | `15` px | Physics width = 48 - 30 = 18 px |
+| Left and Right | `PHYS_PAD_X` | `15` px | Physics width = 48 - 30 = 18 px |
 | Top | `PHYS_PAD_TOP` | `18` px | Physics top tracks the character's head |
 | Bottom | `FLOOR_SINK` | `16` px | Physics bottom tracks the character's feet |
 
@@ -319,7 +319,7 @@ return r;
 
 ---
 
-## Cleanup — `player_cleanup`
+## Cleanup -- `player_cleanup`
 
 ```c
 void player_cleanup(Player *player) {
@@ -334,13 +334,13 @@ Must be called **before** `SDL_DestroyRenderer`, because textures are owned by t
 
 ---
 
-## Reset — `player_reset`
+## Reset -- `player_reset`
 
 ```c
 void player_reset(Player *player);
 ```
 
-Resets the player's position and state to the starting values **without reloading the texture**. Called by `game_loop` when the player loses a life (hearts reach 0). Because the GPU texture is already loaded, only the position, velocity, `on_ground`, and animation fields need to be re-initialised — the same `player.png` texture handle is reused directly.
+Resets the player's position and state to the starting values **without reloading the texture**. Called by `game_loop` when the player loses a life (hearts reach 0). Because the GPU texture is already loaded, only the position, velocity, `on_ground`, and animation fields need to be re-initialised -- the same `player.png` texture handle is reused directly.
 
 | Action | Detail |
 |--------|--------|
@@ -349,7 +349,7 @@ Resets the player's position and state to the starting values **without reloadin
 | `on_ground` | `1` |
 | `hurt_timer` | `0.0f` (no invincibility) |
 | Animation | `ANIM_IDLE`, frame 0 |
-| Texture | **unchanged** — reuses the already-loaded handle |
+| Texture | **unchanged** -- reuses the already-loaded handle |
 
 ---
 
@@ -357,7 +357,7 @@ Resets the player's position and state to the starting values **without reloadin
 
 | Constant | Value | Location |
 |----------|-------|----------|
-| `GRAVITY` | `800.0f` px/s² | `game.h` |
+| `GRAVITY` | `800.0f` px/s^2 | `game.h` |
 | `FLOOR_Y` | `252` px | `game.h` (`GAME_H - TILE_SIZE`) |
 | Jump impulse `vy` (keyboard) | `-325.0f` px/s | `player.c` (hard-coded) |
 | Jump impulse `vy` (gamepad) | `-500.0f` px/s | `player.c` (hard-coded) |

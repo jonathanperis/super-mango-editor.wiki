@@ -1,6 +1,6 @@
 # Assets
 
-← [Home](home)
+[← Home](home)
 
 ---
 
@@ -57,7 +57,7 @@ All visual assets live in the `assets/` directory. They are PNG files (loaded vi
 
 ---
 
-## Player Sprite Sheet — `player.png`
+## Player Sprite Sheet -- `player.png`
 
 **Sheet dimensions:** 192 x 288 px
 **Grid:** 4 columns x 6 rows

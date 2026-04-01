@@ -1,6 +1,6 @@
 # Constants Reference
 
-← [Home](home)
+[← Home](home)
 
 ---
 
@@ -29,7 +29,7 @@ These are available to every file that `#include "game.h"`.
 | `GAME_W` | `400` | Internal canvas width in logical pixels |
 | `GAME_H` | `300` | Internal canvas height in logical pixels |
 
-`SDL_RenderSetLogicalSize(renderer, GAME_W, GAME_H)` makes SDL scale every draw call from 400×300 up to 800×600 automatically, producing a **2× pixel scale** (each logical pixel = 2×2 physical pixels).
+`SDL_RenderSetLogicalSize(renderer, GAME_W, GAME_H)` makes SDL scale every draw call from 400x300 up to 800x600 automatically, producing a **2x pixel scale** (each logical pixel = 2x2 physical pixels).
 
 ### Timing
 
@@ -37,34 +37,34 @@ These are available to every file that `#include "game.h"`.
 |----------|-------|-------------|
 | `TARGET_FPS` | `60` | Desired frames per second |
 
-Used to compute `frame_ms = 1000 / TARGET_FPS` (≈ 16 ms), which is the manual frame-cap duration when VSync is unavailable.
+Used to compute `frame_ms = 1000 / TARGET_FPS` (approximately 16 ms), which is the manual frame-cap duration when VSync is unavailable.
 
-### Tiles & Floor
+### Tiles and Floor
 
 | Constant | Value | Expression | Description |
 |----------|-------|-----------|-------------|
 | `TILE_SIZE` | `48` | literal | Width and height of one grass tile (px) |
 | `FLOOR_Y` | `252` | `GAME_H - TILE_SIZE` | Y coordinate of the floor's top edge |
 
-The floor is drawn by repeating the 48×48 grass tile across the full `WORLD_W` at `y=FLOOR_Y`, with gaps cut out at each `sea_gaps[]` position.
+The floor is drawn by repeating the 48x48 grass tile across the full `WORLD_W` at `y=FLOOR_Y`, with gaps cut out at each `sea_gaps[]` position.
 
 ### Physics
 
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
-| `GRAVITY` | `800.0f` | `float` | Downward acceleration in px/s² |
+| `GRAVITY` | `800.0f` | `float` | Downward acceleration in px/s^2 |
 | `SEA_GAP_W` | `32` | `int` | Width of each sea gap in logical pixels |
 | `MAX_SEA_GAPS` | `8` | `int` | Maximum number of sea gaps per level |
 
 Every frame while airborne: `player->vy += GRAVITY * dt`.
 
-At 60 FPS (`dt ≈ 0.016s`) gravity adds ~12.8 px/s per frame. The jump impulse (`-325.0f` px/s) produces a moderate arc.
+At 60 FPS (`dt` approximately 0.016s) gravity adds ~12.8 px/s per frame. The jump impulse (`-325.0f` px/s) produces a moderate arc.
 
 ### Camera
 
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
-| `WORLD_W` | `1600` | `int` | Total logical level width (4 × GAME_W) |
+| `WORLD_W` | `1600` | `int` | Total logical level width (4 x GAME_W) |
 | `CAM_LOOKAHEAD` | `40` | `int` | Forward-look offset in px added in the player's facing direction |
 | `CAM_SMOOTHING` | `8.0f` | `float` | Lerp speed factor (per second); higher = snappier follow |
 | `CAM_SNAP_THRESHOLD` | `0.5f` | `float` | Sub-pixel distance at which the camera snaps exactly to target |
@@ -82,12 +82,12 @@ These are `#define`s local to `player.c` (not visible to other files).
 | `FRAME_W` | `48` | Width of one sprite frame in the sheet (px) |
 | `FRAME_H` | `48` | Height of one sprite frame in the sheet (px) |
 | `FLOOR_SINK` | `16` | Visual overlap onto the floor tile to prevent floating feet |
-| `PHYS_PAD_X` | `15` | Pixels trimmed from each horizontal side of the frame for the physics box (physics width = 48 − 30 = 18 px) |
-| `PHYS_PAD_TOP` | `18` | Pixels trimmed from the top of the frame for the physics box (physics height = 48 − 18 − 16 = 14… combined with FLOOR_SINK gives a 30 px tall box) |
+| `PHYS_PAD_X` | `15` | Pixels trimmed from each horizontal side of the frame for the physics box (physics width = 48 - 30 = 18 px) |
+| `PHYS_PAD_TOP` | `18` | Pixels trimmed from the top of the frame for the physics box (physics height = 48 - 18 - 16 = 14; combined with FLOOR_SINK gives a 30 px tall box) |
 
 ### Why `FLOOR_SINK`?
 
-The `player.png` sprite sheet has transparent padding at the **bottom** of each 48×48 frame. Without the sink offset, the physics floor edge (`y + h = FLOOR_Y`) would leave the character visually floating 16 px above the grass. `FLOOR_SINK` compensates:
+The `player.png` sprite sheet has transparent padding at the **bottom** of each 48x48 frame. Without the sink offset, the physics floor edge (`y + h = FLOOR_Y`) would leave the character visually floating 16 px above the grass. `FLOOR_SINK` compensates:
 
 ```
 floor_snap = FLOOR_Y - player->h + FLOOR_SINK
@@ -123,9 +123,9 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 
 | Value | Location | Description |
 |-------|----------|-------------|
-| `160.0f` | `player_init` | `player->speed` — horizontal max speed (px/s) |
-| `-325.0f` | `player_handle_input` | Jump vertical impulse — keyboard (ground + vine dismount) |
-| `-500.0f` | `player_handle_input` | Jump vertical impulse — gamepad (ground + vine dismount) |
+| `160.0f` | `player_init` | `player->speed` -- horizontal max speed (px/s) |
+| `-325.0f` | `player_handle_input` | Jump vertical impulse -- keyboard (ground + vine dismount) |
+| `-500.0f` | `player_handle_input` | Jump vertical impulse -- gamepad (ground + vine dismount) |
 
 ## Vine Climbing Constants in `player.c`
 
@@ -133,7 +133,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 |----------|-------|------|-------------|
 | `CLIMB_SPEED` | `80.0f` | `float` | Vertical climbing speed on vines (px/s) |
 | `CLIMB_H_SPEED` | `80.0f` | `float` | Horizontal drift speed while on vine (px/s) |
-| `VINE_GRAB_PAD` | `4` | `int` | Extra pixels on each side of vine sprite that count as the grab zone (total grab width = VINE_W + 2 × 4 = 24 px) |
+| `VINE_GRAB_PAD` | `4` | `int` | Extra pixels on each side of vine sprite that count as the grab zone (total grab width = VINE_W + 2 x 4 = 24 px) |
 
 ---
 
@@ -145,7 +145,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | `MIX_DEFAULT_FORMAT` | 16-bit signed samples |
 | `2` | Stereo channels |
 | `2048` | Mixer buffer size (samples) |
-| `13` | Music volume (0–128, ≈ 10%) set in `game_init` |
+| `13` | Music volume (0-128, approximately 10%) set in `game_init` |
 
 ---
 
@@ -153,13 +153,13 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 
 | Expression | Result | Meaning |
 |------------|--------|---------|
-| `GAME_W / WINDOW_W` | `2×` | Pixel scale factor |
-| `GAME_H / WINDOW_H` | `2×` | Pixel scale factor |
-| `1000 / TARGET_FPS` | `≈16 ms` | Frame budget |
+| `GAME_W / WINDOW_W` | `2x` | Pixel scale factor |
+| `GAME_H / WINDOW_H` | `2x` | Pixel scale factor |
+| `1000 / TARGET_FPS` | `~16 ms` | Frame budget |
 | `GAME_H - TILE_SIZE` | `252` | `FLOOR_Y` |
 | `FLOOR_Y - FRAME_H + FLOOR_SINK` | `220` | Player start / floor snap Y |
-| `GAME_W / TILE_SIZE` | `≈8.3` | Tiles needed to fill the floor |
-| `WATER_FRAMES × WATER_ART_W` | `128` | `WATER_PERIOD` — seamless repeat distance |
+| `GAME_W / TILE_SIZE` | `~8.3` | Tiles needed to fill the floor |
+| `WATER_FRAMES x WATER_ART_W` | `128` | `WATER_PERIOD` -- seamless repeat distance |
 
 ---
 
@@ -181,7 +181,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | `WATER_ART_W` | `16` | `int` | Width of actual art pixels per frame |
 | `WATER_ART_Y` | `17` | `int` | First visible row within each frame |
 | `WATER_ART_H` | `31` | `int` | Height of visible art pixels |
-| `WATER_PERIOD` | `128` | `int` | Pattern repeat distance: `WATER_FRAMES × WATER_ART_W` |
+| `WATER_PERIOD` | `128` | `int` | Pattern repeat distance: `WATER_FRAMES x WATER_ART_W` |
 | `WATER_SCROLL_SPEED` | `40.0f` | `float` | Rightward scroll speed (px/s) |
 
 ---
@@ -191,12 +191,12 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
 | `MAX_SPIDERS` | `4` | `int` | Maximum simultaneous spider enemies |
-| `SPIDER_FRAMES` | `3` | `int` | Animation frames in `spider.png` (192÷64 = 3) |
+| `SPIDER_FRAMES` | `3` | `int` | Animation frames in `spider.png` (192/64 = 3) |
 | `SPIDER_FRAME_W` | `64` | `int` | Width of one frame slot in the sheet (px) |
 | `SPIDER_ART_X` | `20` | `int` | First visible col within each frame slot |
-| `SPIDER_ART_W` | `25` | `int` | Width of visible art (cols 20–44) |
+| `SPIDER_ART_W` | `25` | `int` | Width of visible art (cols 20-44) |
 | `SPIDER_ART_Y` | `22` | `int` | First visible row within each frame slot |
-| `SPIDER_ART_H` | `10` | `int` | Height of visible art (rows 22–31) |
+| `SPIDER_ART_H` | `10` | `int` | Height of visible art (rows 22-31) |
 | `SPIDER_SPEED` | `50.0f` | `float` | Walk speed (px/s) |
 | `SPIDER_FRAME_MS` | `150` | `int` | Milliseconds each animation frame is held |
 
@@ -249,7 +249,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
 | `MAX_FISH` | `4` | `int` | Maximum simultaneous fish instances |
-| `FISH_FRAMES` | `2` | `int` | Horizontal frames in `fish.png` (96×48 sheet) |
+| `FISH_FRAMES` | `2` | `int` | Horizontal frames in `fish.png` (96x48 sheet) |
 | `FISH_FRAME_W` | `48` | `int` | Width of one frame slot in the sheet (px) |
 | `FISH_FRAME_H` | `48` | `int` | Height of one frame slot in the sheet (px) |
 | `FISH_RENDER_W` | `48` | `int` | On-screen render width in logical pixels |
@@ -259,7 +259,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | `FISH_JUMP_MIN` | `1.4f` | `float` | Minimum seconds before next jump |
 | `FISH_JUMP_MAX` | `3.0f` | `float` | Maximum seconds before next jump |
 | `FISH_HITBOX_PAD_X` | `16` | `int` | Horizontal inset for fair AABB collision (hitbox width = 16 px) |
-| `FISH_HITBOX_PAD_Y` | `13` | `int` | Vertical inset for fair AABB collision (hitbox height = 19 px...) |
+| `FISH_HITBOX_PAD_Y` | `13` | `int` | Vertical inset for fair AABB collision (hitbox height = 19 px) |
 | `FISH_FRAME_MS` | `120` | `int` | Milliseconds per swim animation frame |
 
 ---
@@ -293,9 +293,9 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | `BOUNCEPAD_VY` | `-536.25f` | `float` | Default launch impulse (alias for `BOUNCEPAD_VY_MEDIUM`) |
 | `BOUNCEPAD_FRAME_MS` | `80` | `int` | Milliseconds per animation frame during release |
 | `BOUNCEPAD_SRC_Y` | `14` | `int` | First non-transparent row in the frame |
-| `BOUNCEPAD_SRC_H` | `18` | `int` | Height of the art region (rows 14–31) |
+| `BOUNCEPAD_SRC_H` | `18` | `int` | Height of the art region (rows 14-31) |
 | `BOUNCEPAD_ART_X` | `16` | `int` | First non-transparent col in the frame |
-| `BOUNCEPAD_ART_W` | `16` | `int` | Width of the art region (cols 16–31) |
+| `BOUNCEPAD_ART_W` | `16` | `int` | Width of the art region (cols 16-31) |
 
 ---
 
@@ -318,9 +318,9 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
-| `SPIKE_DISPLAY_W` | `24` | `int` | On-screen width in logical pixels (16×16 scaled up) |
+| `SPIKE_DISPLAY_W` | `24` | `int` | On-screen width in logical pixels (16x16 scaled up) |
 | `SPIKE_DISPLAY_H` | `24` | `int` | On-screen height in logical pixels |
-| `SPIKE_SPIN_DEG_PER_SEC` | `360.0f` | `float` | Rotation speed — one full turn per second |
+| `SPIKE_SPIN_DEG_PER_SEC` | `360.0f` | `float` | Rotation speed -- one full turn per second |
 | `SPIKE_SPEED_SLOW` | `1.5f` | `float` | Rail traversal: 1.5 tiles/s |
 | `SPIKE_SPEED_NORMAL` | `3.0f` | `float` | Rail traversal: 3.0 tiles/s |
 | `SPIKE_SPEED_FAST` | `6.0f` | `float` | Rail traversal: 6.0 tiles/s |
@@ -346,16 +346,16 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
 | `MAX_JUMPING_SPIDERS` | `4` | `int` | Maximum simultaneous jumping spider instances |
-| `JSPIDER_FRAMES` | `3` | `int` | Animation frames in `jumping_spider.png` (192÷64 = 3) |
+| `JSPIDER_FRAMES` | `3` | `int` | Animation frames in `jumping_spider.png` (192/64 = 3) |
 | `JSPIDER_FRAME_W` | `64` | `int` | Width of one frame slot in the sheet (px) |
 | `JSPIDER_ART_X` | `20` | `int` | First visible col within each frame |
-| `JSPIDER_ART_W` | `25` | `int` | Width of visible art (cols 20–44) |
+| `JSPIDER_ART_W` | `25` | `int` | Width of visible art (cols 20-44) |
 | `JSPIDER_ART_Y` | `22` | `int` | First visible row within each frame |
-| `JSPIDER_ART_H` | `10` | `int` | Height of visible art (rows 22–31) |
+| `JSPIDER_ART_H` | `10` | `int` | Height of visible art (rows 22-31) |
 | `JSPIDER_SPEED` | `55.0f` | `float` | Walk speed (px/s) |
 | `JSPIDER_FRAME_MS` | `150` | `int` | Milliseconds per animation frame |
 | `JSPIDER_JUMP_VY` | `-200.0f` | `float` | Upward jump impulse (px/s) |
-| `JSPIDER_GRAVITY` | `600.0f` | `float` | Downward acceleration while airborne (px/s²) |
+| `JSPIDER_GRAVITY` | `600.0f` | `float` | Downward acceleration while airborne (px/s^2) |
 
 ---
 
@@ -364,12 +364,12 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
 | `MAX_BIRDS` | `4` | `int` | Maximum simultaneous bird instances |
-| `BIRD_FRAMES` | `3` | `int` | Animation frames in `bird.png` (144÷48 = 3) |
+| `BIRD_FRAMES` | `3` | `int` | Animation frames in `bird.png` (144/48 = 3) |
 | `BIRD_FRAME_W` | `48` | `int` | Width of one frame slot in the sheet (px) |
 | `BIRD_ART_X` | `17` | `int` | First visible col within each frame |
-| `BIRD_ART_W` | `15` | `int` | Width of visible art (cols 17–31) |
+| `BIRD_ART_W` | `15` | `int` | Width of visible art (cols 17-31) |
 | `BIRD_ART_Y` | `17` | `int` | First visible row within each frame |
-| `BIRD_ART_H` | `14` | `int` | Height of visible art (rows 17–30) |
+| `BIRD_ART_H` | `14` | `int` | Height of visible art (rows 17-30) |
 | `BIRD_SPEED` | `45.0f` | `float` | Horizontal flight speed (px/s) |
 | `BIRD_FRAME_MS` | `140` | `int` | Milliseconds per wing animation frame |
 | `BIRD_WAVE_AMP` | `20.0f` | `float` | Sine-wave amplitude in logical pixels |
@@ -382,16 +382,16 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | Constant | Value | Type | Description |
 |----------|-------|------|-------------|
 | `MAX_FASTER_BIRDS` | `4` | `int` | Maximum simultaneous faster bird instances |
-| `FBIRD_FRAMES` | `3` | `int` | Animation frames in `faster_bird.png` (144÷48 = 3) |
+| `FBIRD_FRAMES` | `3` | `int` | Animation frames in `faster_bird.png` (144/48 = 3) |
 | `FBIRD_FRAME_W` | `48` | `int` | Width of one frame slot in the sheet (px) |
 | `FBIRD_ART_X` | `17` | `int` | First visible col within each frame |
-| `FBIRD_ART_W` | `15` | `int` | Width of visible art (cols 17–31) |
+| `FBIRD_ART_W` | `15` | `int` | Width of visible art (cols 17-31) |
 | `FBIRD_ART_Y` | `17` | `int` | First visible row within each frame |
-| `FBIRD_ART_H` | `14` | `int` | Height of visible art (rows 17–30) |
-| `FBIRD_SPEED` | `80.0f` | `float` | Horizontal speed — nearly 2× the slow bird |
+| `FBIRD_ART_H` | `14` | `int` | Height of visible art (rows 17-30) |
+| `FBIRD_SPEED` | `80.0f` | `float` | Horizontal speed -- nearly 2x the slow bird |
 | `FBIRD_FRAME_MS` | `90` | `int` | Faster wing animation (ms per frame) |
 | `FBIRD_WAVE_AMP` | `15.0f` | `float` | Tighter sine-wave amplitude (px) |
-| `FBIRD_WAVE_FREQ` | `0.025f` | `float` | Higher frequency — more erratic curves |
+| `FBIRD_WAVE_FREQ` | `0.025f` | `float` | Higher frequency -- more erratic curves |
 
 ---
 
@@ -403,7 +403,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | `FLOAT_PLATFORM_H` | `16` | `int` | Height of the platform sprite (px) |
 | `MAX_FLOAT_PLATFORMS` | `6` | `int` | Maximum float platform instances per level |
 | `CRUMBLE_STAND_LIMIT` | `0.75f` | `float` | Seconds of standing before crumble-fall starts |
-| `CRUMBLE_FALL_GRAVITY` | `250.0f` | `float` | Downward acceleration during crumble fall (px/s²) |
+| `CRUMBLE_FALL_GRAVITY` | `250.0f` | `float` | Downward acceleration during crumble fall (px/s^2) |
 | `CRUMBLE_FALL_INITIAL_VY` | `20.0f` | `float` | Initial downward velocity on crumble-start (px/s) |
 
 ---
@@ -418,7 +418,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | `BRIDGE_TILE_H` | `16` | `int` | Height of one bridge.png tile (px) |
 | `BRIDGE_FALL_DELAY` | `0.1f` | `float` | Seconds between touch and first brick falling |
 | `BRIDGE_CASCADE_DELAY` | `0.06f` | `float` | Extra seconds between successive bricks cascading outward |
-| `BRIDGE_FALL_GRAVITY` | `250.0f` | `float` | Downward acceleration per brick during fall (px/s²) |
+| `BRIDGE_FALL_GRAVITY` | `250.0f` | `float` | Downward acceleration per brick during fall (px/s^2) |
 | `BRIDGE_FALL_INITIAL_VY` | `20.0f` | `float` | Initial downward velocity on fall-start (px/s) |
 
 ---
@@ -484,7 +484,7 @@ static const int ANIM_ROW[5]         = { 0,   1,   2,   3,   4   };
 | `BLUE_FLAME_FRAME_COUNT` | `2` | `int` | Number of animation frames |
 | `BLUE_FLAME_ANIM_SPEED` | `0.1f` | `float` | Seconds between frame advances |
 | `BLUE_FLAME_LAUNCH_VY` | `-550.0f` | `float` | Initial upward impulse (px/s) |
-| `BLUE_FLAME_RISE_DECEL` | `800.0f` | `float` | Deceleration during rise (px/s²) |
+| `BLUE_FLAME_RISE_DECEL` | `800.0f` | `float` | Deceleration during rise (px/s^2) |
 | `BLUE_FLAME_APEX_Y` | `60.0f` | `float` | World-space y coordinate at apex (px) |
 | `BLUE_FLAME_FLIP_DURATION` | `0.12f` | `float` | Time to rotate 180 degrees at apex (s) |
 | `BLUE_FLAME_WAIT_DURATION` | `1.5f` | `float` | Time hidden below floor before next eruption (s) |

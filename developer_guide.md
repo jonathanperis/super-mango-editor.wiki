@@ -1,6 +1,6 @@
 # Developer Guide
 
-← [Home](home)
+[← Home](home)
 
 ---
 
@@ -10,7 +10,8 @@ This guide covers the patterns and conventions used in Super Mango and explains 
 
 ## Coding Conventions
 
-### Language & Standard
+### Language and Standard
+
 - **C11** (`-std=c11`)
 - Compiler: `clang` (default), `gcc` compatible
 
@@ -27,7 +28,7 @@ This guide covers the patterns and conventions used in Super Mango and explains 
 | Assets | `snake_case` | `player.png`, `coin.png`, `spider.png` |
 | Sounds | `component_descriptor.wav` | `player_jump.wav`, `coin.wav`, `bird.wav` |
 
-### Memory & Safety Rules
+### Memory and Safety Rules
 
 - Every pointer must be set to `NULL` **immediately after freeing**. (`SDL_Destroy*` and `free()` on `NULL` are no-ops, preventing double-free crashes.)
 - Error paths call `SDL_GetError()` / `IMG_GetError()` / `Mix_GetError()` and write to `stderr`.
@@ -237,20 +238,25 @@ Steps to add a new sound:
 1. Place `.wav` in `sounds/`.
 2. Add `Mix_Chunk *snd_<name>;` to `GameState` in `game.h`.
 3. Load in `game_init` (non-fatal -- warn but continue):
-   ```c
-   gs->snd_<name> = Mix_LoadWAV("sounds/<name>.wav");
-   if (!gs->snd_<name>) {
-       fprintf(stderr, "Warning: could not load <name>.wav: %s\n", Mix_GetError());
-   }
-   ```
+
+```c
+gs->snd_<name> = Mix_LoadWAV("sounds/<name>.wav");
+if (!gs->snd_<name>) {
+    fprintf(stderr, "Warning: could not load <name>.wav: %s\n", Mix_GetError());
+}
+```
+
 4. Free in `game_cleanup`:
-   ```c
-   if (gs->snd_<name>) { Mix_FreeChunk(gs->snd_<name>); gs->snd_<name> = NULL; }
-   ```
+
+```c
+if (gs->snd_<name>) { Mix_FreeChunk(gs->snd_<name>); gs->snd_<name> = NULL; }
+```
+
 5. Play wherever needed:
-   ```c
-   if (gs->snd_<name>) Mix_PlayChannel(-1, gs->snd_<name>, 0);
-   ```
+
+```c
+if (gs->snd_<name>) Mix_PlayChannel(-1, gs->snd_<name>, 0);
+```
 
 See [Sounds](sounds) for the full list of available sound files.
 

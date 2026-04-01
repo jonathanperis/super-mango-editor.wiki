@@ -1,6 +1,6 @@
 # Source Files
 
-← [Home](home)
+[← Home](home)
 
 ---
 
@@ -8,7 +8,7 @@
 
 ```
 src/
-├── main.c              Entry point — SDL subsystem lifecycle
+├── main.c              Entry point -- SDL subsystem lifecycle
 ├── game.h              Shared constants + GameState struct (included everywhere)
 ├── game.c              Window, renderer, textures, sounds, game loop
 ├── player.h / .c       Player input, physics, animation, rendering
@@ -47,7 +47,7 @@ src/
 └── rope.h / .c         Climbable rope decoration
 ```
 
-Every `.c` file in `src/` is automatically picked up by the Makefile wildcard — no changes to the build system are needed when adding new source files.
+Every `.c` file in `src/` is automatically picked up by the Makefile wildcard -- no changes to the build system are needed when adding new source files.
 
 ---
 
@@ -56,6 +56,7 @@ Every `.c` file in `src/` is automatically picked up by the Makefile wildcard �
 **Role:** Owns the program entry point and every SDL subsystem's lifetime.
 
 ### Responsibilities
+
 - Parse CLI flags: `--debug` and `--sandbox`
 - Call `SDL_Init`, `IMG_Init`, `TTF_Init`, `Mix_OpenAudio` in order
 - Route to start menu or sandbox (game) mode
@@ -166,7 +167,7 @@ Creates all runtime resources:
 
 ### `game_loop(GameState *gs)`
 
-60 FPS loop: delta time → events → update → render. See [Architecture](architecture) for the full render order.
+60 FPS loop: delta time -> events -> update -> render. See [Architecture](architecture) for the full render order.
 
 ### `game_cleanup(GameState *gs)`
 
@@ -187,8 +188,8 @@ Frees all resources in reverse init order.
 **Role:** Level layout and entity placement. Separates content (WHERE entities are placed) from engine logic (HOW they behave).
 
 **Key functions:**
-- `sandbox_load_level(GameState *gs)` — place all entities, define sea gaps, set up the level (called once from `game_init`)
-- `sandbox_reset_level(GameState *gs, int *fp_prev_riding)` — reset all entities on player death
+- `sandbox_load_level(GameState *gs)` -- place all entities, define sea gaps, set up the level (called once from `game_init`)
+- `sandbox_reset_level(GameState *gs, int *fp_prev_riding)` -- reset all entities on player death
 
 ---
 
@@ -203,21 +204,27 @@ Frees all resources in reverse init order.
 ## Enemy Modules
 
 ### `spider.h` / `spider.c`
+
 Ground-patrol spider enemy with 3-frame walk animation. Reverses at patrol boundaries and respects sea gaps. Asset: `spider.png`.
 
 ### `jumping_spider.h` / `jumping_spider.c`
+
 Faster spider variant that periodically jumps in short arcs to clear sea gaps. Asset: `jumping_spider.png`.
 
 ### `bird.h` / `bird.c`
+
 Slow sine-wave sky patrol bird. Asset: `bird.png`.
 
 ### `faster_bird.h` / `faster_bird.c`
+
 Fast aggressive sine-wave sky patrol bird with tighter curves and quicker wing animation. Asset: `faster_bird.png`.
 
 ### `fish.h` / `fish.c`
+
 Jumping water enemy that patrols the bottom lane and leaps on random arcs. Asset: `fish.png`.
 
 ### `faster_fish.h` / `faster_fish.c`
+
 Fast fish variant with higher jumps and faster patrol speed. Asset: `faster_fish.png`.
 
 ---
@@ -225,21 +232,27 @@ Fast fish variant with higher jumps and faster patrol speed. Asset: `faster_fish
 ## Hazard Modules
 
 ### `blue_flame.h` / `blue_flame.c`
-Erupting fire hazard from sea gaps. Cycles through waiting → rising → flipping (180 degree rotation at apex) → falling. 2-frame animation. Asset: `blue_flame.png`.
+
+Erupting fire hazard from sea gaps. Cycles through waiting -> rising -> flipping (180 degree rotation at apex) -> falling. 2-frame animation. Asset: `blue_flame.png`.
 
 ### `spike.h` / `spike.c`
+
 Static ground spike rows placed along the floor. Asset: `spike.png`.
 
 ### `spike_block.h` / `spike_block.c`
+
 Rail-riding rotating hazard (360 degrees/s spin). Travels along rail paths, pushes player on collision. Asset: `spike_block.png`.
 
 ### `spike_platform.h` / `spike_platform.c`
+
 Elevated spike surface hazard. 3-slice rendered. Asset: `spike_platform.png`.
 
 ### `circular_saw.h` / `circular_saw.c`
+
 Fast rotating patrol saw hazard (720 degrees/s). Patrols horizontally. Asset: `circular_saw.png`.
 
 ### `axe_trap.h` / `axe_trap.c`
+
 Swinging pendulum or spinning axe hazard. Two behaviour modes: swing (60 degree amplitude) and spin (180 degrees/s). Asset: `axe_trap.png`.
 
 ---
@@ -247,12 +260,15 @@ Swinging pendulum or spinning axe hazard. Two behaviour modes: swing (60 degree 
 ## Collectible Modules
 
 ### `coin.h` / `coin.c`
+
 Gold coin collectible. AABB pickup awards 100 points. Every 3 coins restores one heart. Asset: `coin.png`.
 
 ### `yellow_star.h` / `yellow_star.c`
+
 Yellow star health pickup that restores hearts. Asset: `yellow_star.png`.
 
 ### `last_star.h` / `last_star.c`
+
 End-of-level star collectible. Asset: `last_star.png`.
 
 ---
@@ -260,37 +276,47 @@ End-of-level star collectible. Asset: `last_star.png`.
 ## Platform Modules
 
 ### `platform.h` / `platform.c`
+
 One-way pillar platforms built from 9-slice tiled grass blocks. Player can jump through from below and land on top. Asset: `platform.png`.
 
 ### `float_platform.h` / `float_platform.c`
+
 Hovering surfaces with three modes: static, crumble (falls after 0.75s), and rail (follows a rail path). 3-slice rendered. Asset: `float_platform.png`.
 
 ### `bridge.h` / `bridge.c`
+
 Tiled crumble walkway. Bricks cascade-fall outward from the player's feet after a short delay. Asset: `bridge.png`.
 
 ### `bouncepad.h` / `bouncepad.c`
+
 Shared bouncepad mechanics: squash/release 3-frame animation.
 
 ### `bouncepad_small.h` / `bouncepad_small.c`
-Green bouncepad — small jump height. Asset: `bouncepad_small.png`.
+
+Green bouncepad -- small jump height. Asset: `bouncepad_small.png`.
 
 ### `bouncepad_medium.h` / `bouncepad_medium.c`
-Wood bouncepad — medium jump height. Asset: `bouncepad_medium.png`.
+
+Wood bouncepad -- medium jump height. Asset: `bouncepad_medium.png`.
 
 ### `bouncepad_high.h` / `bouncepad_high.c`
-Red bouncepad — high jump height. Asset: `bouncepad_high.png`.
+
+Red bouncepad -- high jump height. Asset: `bouncepad_high.png`.
 
 ---
 
 ## Decoration Modules
 
 ### `vine.h` / `vine.c`
+
 Climbable vine decoration. Player can grab, climb up/down, drift horizontally, and dismount with a jump. Asset: `vine.png`.
 
 ### `ladder.h` / `ladder.c`
+
 Climbable ladder decoration. Same climbing mechanics as vines. Asset: `ladder.png`.
 
 ### `rope.h` / `rope.c`
+
 Climbable rope decoration. Same climbing mechanics as vines. Asset: `rope.png`.
 
 ---
@@ -298,12 +324,15 @@ Climbable rope decoration. Same climbing mechanics as vines. Asset: `rope.png`.
 ## Environment Modules
 
 ### `water.h` / `water.c`
+
 Animated scrolling water strip at the bottom of the screen. 8 frames tiled seamlessly. Asset: `water.png`.
 
 ### `fog.h` / `fog.c`
+
 Atmospheric fog overlay. Two semi-transparent sky layers slide across the screen with random direction, duration, and fade-in/out. Assets: `fog_background_1.png`, `fog_background_2.png`.
 
 ### `parallax.h` / `parallax.c`
+
 Multi-layer scrolling background. 7 layers tiled horizontally, each at a different scroll speed. Assets: `parallax_sky.png`, `parallax_clouds_bg.png`, `parallax_glacial_mountains.png`, `parallax_clouds_mg_1/2/3.png`, `parallax_cloud_lonely.png`.
 
 ---
@@ -311,10 +340,13 @@ Multi-layer scrolling background. 7 layers tiled horizontally, each at a differe
 ## System Modules
 
 ### `rail.h` / `rail.c`
+
 Rail path system. Builds closed-loop and open-line rail paths from tile definitions. 4x4 bitmask tileset for rendering. Used by spike blocks and float platforms. Asset: `rail.png`.
 
 ### `hud.h` / `hud.c`
+
 HUD renderer. Draws heart icons (health), player icon + lives counter, coin icon + score. Assets: `yellow_star.png` (hearts), `hud_coins.png` (coin icon), `player.png` (lives icon), `round9x13.ttf` (font).
 
 ### `debug.h` / `debug.c`
+
 Debug overlay (activated with `--debug` flag). FPS counter, collision hitbox visualization for all entities, and a scrolling event log.

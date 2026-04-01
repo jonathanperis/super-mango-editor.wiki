@@ -1,6 +1,6 @@
 # Architecture
 
-← [Home](home)
+[← Home](home)
 
 ---
 
@@ -213,8 +213,8 @@ All velocities are expressed in **pixels per second**. Multiplying by `dt` (seco
 | 28 | Faster birds | `faster_bird.png` fast aggressive sky patrol enemies |
 | 29 | Player | Animated sprite sheet, drawn on top of environment |
 | 30 | Fog | `fog_background_1.png` / `fog_background_2.png` semi-transparent sliding overlay |
-| 31 | HUD | `hud_render`: hearts, lives, score — always drawn on top |
-| 32 | Debug | `debug_render`: FPS counter, collision boxes, event log — when `--debug` active |
+| 31 | HUD | `hud_render`: hearts, lives, score -- always drawn on top |
+| 32 | Debug | `debug_render`: FPS counter, collision boxes, event log -- when `--debug` active |
 
 ---
 
@@ -400,7 +400,7 @@ typedef struct {
 |-----------|--------|
 | SDL subsystem init failure (in `main`) | `fprintf(stderr, ...)` → clean up already-inited subsystems → `return EXIT_FAILURE` |
 | Resource load failure (in `game_init`) | `fprintf(stderr, ...)` → destroy already-created resources → `exit(EXIT_FAILURE)` |
-| Sound load failure (non-fatal pattern) | `fprintf(stderr, ...)` then continue — play is guarded by `if (snd_jump)` |
-| Optional texture load failure (non-fatal) | `fprintf(stderr, ...)` then continue — render is guarded by `if (texture)` |
+| Sound load failure (non-fatal pattern) | `fprintf(stderr, ...)` then continue -- play is guarded by `if (snd_jump)` |
+| Optional texture load failure (non-fatal) | `fprintf(stderr, ...)` then continue -- render is guarded by `if (texture)` |
 
 All SDL error strings are retrieved with `SDL_GetError()`, `IMG_GetError()`, or `Mix_GetError()` and printed to `stderr`.

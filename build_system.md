@@ -1,12 +1,12 @@
 # Build System
 
-← [Home](home)
+[← Home](home)
 
 ---
 
 ## Makefile Overview
 
-The project uses a **GNU Makefile** that auto-discovers source files via a wildcard — no manual edits required when adding new `.c` files.
+The project uses a **GNU Makefile** that auto-discovers source files via a wildcard -- no manual edits required when adding new `.c` files.
 
 ```makefile
 CC      = clang
@@ -40,8 +40,8 @@ DEPS    = $(OBJS:.o=.d)
 | `-Wall` | Enable common warnings |
 | `-Wextra` | Enable extra warnings beyond `-Wall` |
 | `-Wpedantic` | Strict ISO compliance warnings |
-| `-MMD` | Generate `.d` dependency files for each `.o` (tracks header changes) — passed in compile rule, not in `CFLAGS` |
-| `-MP` | Add phony targets for each dependency (prevents errors when headers are deleted) — passed in compile rule, not in `CFLAGS` |
+| `-MMD` | Generate `.d` dependency files for each `.o` (tracks header changes) -- passed in compile rule, not in `CFLAGS` |
+| `-MP` | Add phony targets for each dependency (prevents errors when headers are deleted) -- passed in compile rule, not in `CFLAGS` |
 | `$(shell sdl2-config --cflags)` | SDL2 include paths (`-I/opt/homebrew/include/SDL2`) |
 
 ### Linker Flags Explained
@@ -81,6 +81,7 @@ make run
 ```
 
 The binary must be run from the **repo root** because asset paths are relative:
+
 ```c
 IMG_LoadTexture(renderer, "assets/parallax_sky.png");
 Mix_LoadWAV("sounds/player_jump.wav");
@@ -129,9 +130,9 @@ make clean
 ```
 
 Deletes:
-- `src/*.o` — all object files
-- `src/*.d` — all generated dependency files
-- `out/` — the output directory and binary
+- `src/*.o` -- all object files
+- `src/*.d` -- all generated dependency files
+- `out/` -- the output directory and binary
 
 ---
 
@@ -149,7 +150,7 @@ xcode-select --install
 
 SDL2 libraries are installed to `/opt/homebrew/` on Apple Silicon. `sdl2-config` resolves the correct paths automatically.
 
-### Linux — Debian / Ubuntu
+### Linux -- Debian / Ubuntu
 
 ```sh
 sudo apt update
@@ -157,14 +158,14 @@ sudo apt install build-essential clang \
     libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev
 ```
 
-### Linux — Fedora / RHEL / CentOS
+### Linux -- Fedora / RHEL / CentOS
 
 ```sh
 sudo dnf install clang make \
     SDL2-devel SDL2_image-devel SDL2_ttf-devel SDL2_mixer-devel
 ```
 
-### Linux — Arch Linux
+### Linux -- Arch Linux
 
 ```sh
 sudo pacman -S clang make sdl2 sdl2_image sdl2_ttf sdl2_mixer
@@ -192,6 +193,20 @@ make
 ```
 
 4. SDL2 DLLs must be in the same directory as the binary. Copy them from the MSYS2 prefix.
+
+---
+
+## CI/CD Pipelines
+
+Three GitHub Actions workflows handle automated builds:
+
+| Workflow | File | Trigger | Purpose |
+|----------|------|---------|---------|
+| Build Check | `build-check.yml` | Pull requests | Multi-platform build verification (Linux x86_64, macOS arm64, Windows x86_64, WebAssembly) with artifact uploads |
+| Main Release | `main-release.yml` | Push to `main` | Multi-platform build, GitHub Release creation with platform binaries, GitHub Pages deployment of WebAssembly build |
+| CodeQL | `codeql.yml` | Push/PR to `main`, weekly | Automated code security and quality analysis |
+
+All workflows install SDL2 dependencies per platform and compile with the project Makefile.
 
 ---
 

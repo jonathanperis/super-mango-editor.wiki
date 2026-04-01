@@ -1,41 +1,41 @@
-# Super Mango — Wiki
+# super-mango-game
 
-> A 2D pixel art platformer written in **C11 + SDL2**, targeting macOS (Apple Silicon) but buildable on Linux and Windows.
+> 2D side-scrolling platformer written in C using SDL2 -- browser-playable via WebAssembly
 
-Super Mango is an intentionally minimal, heavily-commented game project designed as a **learning resource** for C + SDL2 game development. The player runs, jumps, and climbs through a multi-layer parallax mountain stage with one-way platforms, floating platforms (static/crumble/rail), crumble bridges, sea gaps, collectible coins, yellow stars, a last star goal, climbable vines, ladders, and ropes, animated water, six enemy types (spiders, jumping spiders, birds, faster birds, fish, faster fish), six hazard types (spike blocks, spike rows, spike platforms, circular saws, axe traps, blue flames), three bouncepad variants (small, medium, high), and atmospheric fog, with smooth delta-time physics, a scrolling camera, sprite sheet animation, a start menu, an HUD with hearts and score, a sandbox mode, and an optional debug overlay.
+Super Mango is a 2D platformer built in C11 with SDL2, designed as an educational project with well-commented source code for learning C + SDL2 game development. The game features a multi-screen forest stage with parallax backgrounds, enemies, hazards, collectibles, and delta-time physics, building natively on macOS/Linux/Windows and as WebAssembly for browser play.
 
 ---
 
-## Navigation
+## Quick Links
 
 | Page | Description |
 |------|-------------|
-| [Architecture](architecture) | Game loop, init/loop/cleanup pattern, GameState container |
-| [Source Files](source_files) | Detailed reference for every `.c` / `.h` file |
-| [Player Module](player_module) | Input, physics, animation — deep dive into `player.c` |
+| [Architecture](architecture) | Game loop, init/loop/cleanup pattern, GameState container, render order |
+| [Source Files](source_files) | Module-by-module reference for every `.c` / `.h` file |
+| [Player Module](player_module) | Input, physics, animation -- deep dive into `player.c` |
 | [Build System](build_system) | Makefile, compiler flags, build targets, prerequisites |
-| [Assets](assets) | All sprite sheets and tile sets in `assets/` |
+| [Assets](assets) | All sprite sheets, tilesets, and fonts in `assets/` |
 | [Sounds](sounds) | All audio files in `sounds/` |
-| [Constants Reference](constants_reference) | Every `#define` in `game.h` and `player.c` explained |
+| [Constants Reference](constants_reference) | Every `#define` in `game.h` and entity headers explained |
 | [Developer Guide](developer_guide) | How to add new entities, sound effects, and features |
 
 ---
 
-## Quick Start
+## Key Features
 
-```sh
-# macOS — install dependencies
-brew install sdl2 sdl2_image sdl2_ttf sdl2_mixer
+- 2D side-scrolling platformer with a multi-screen forest stage (1600px world)
+- 32 render layers drawn back-to-front with parallax scrolling background
+- Delta-time physics for frame-rate-independent movement at 60 FPS
+- Six enemy types, six hazard types, collectibles, bouncepads, climbable vines/ladders/ropes
+- Start menu, HUD (hearts/lives/score), lives system, debug overlay
+- Keyboard and gamepad (hot-plug) controls
+- Builds natively on macOS, Linux, Windows; WebAssembly via Emscripten
 
-# Build and run
-make run
-```
-
-See [Build System](build_system) for Linux and Windows instructions.
+**[Play in browser →](https://jonathanperis.github.io/super-mango-game/)**
 
 ---
 
-## Project At a Glance
+## Project at a Glance
 
 | Item | Detail |
 |------|--------|
@@ -49,54 +49,14 @@ See [Build System](build_system) for Linux and Windows instructions.
 
 ---
 
-## Repository Structure
+## Quick Start
 
+```sh
+# macOS -- install dependencies
+brew install sdl2 sdl2_image sdl2_ttf sdl2_mixer
+
+# Build and run
+make run
 ```
-super-mango-game/
-├── Makefile                ← Build system (ad-hoc codesign on macOS)
-├── .claude/
-│   └── scripts/
-│       └── analyze_sprite.py  ← Sprite sheet analysis tool
-├── assets/                 ← PNG sprite sheets, tilesets, font
-│   └── unused/             ← Reserve assets not loaded by the game
-├── sounds/                 ← .wav sound effects and music
-│   └── unused/             ← Reserve sounds not loaded by the game
-└── src/
-    ├── main.c              ← SDL subsystem init/teardown, entry point
-    ├── game.h              ← GameState struct + shared constants
-    ├── game.c              ← Window, renderer, background, game loop
-    ├── player.h/c          ← Player input, physics, animation, render
-    ├── platform.h/c        ← One-way platform init and 9-slice render
-    ├── water.h/c           ← Animated water strip: init, scroll, render
-    ├── fog.h/c             ← Fog overlay: init, slide, spawn, render
-    ├── parallax.h/c        ← Multi-layer scrolling background: init, tiled render, cleanup
-    ├── hud.h/c             ← HUD renderer: hearts, lives counter, score text
-    ├── debug.h/c           ← Debug overlay: FPS counter, collision hitboxes, event log
-    ├── sandbox.h/c         ← Sandbox mode for testing entities
-    ├── start_menu.h/c      ← Start menu screen with logo
-    ├── coin.h/c            ← Coin collectible: placement, AABB collection, render
-    ├── yellow_star.h/c     ← Yellow star collectible
-    ├── last_star.h/c       ← Last star goal collectible
-    ├── spider.h/c          ← Spider enemy: ground patrol, animation, render
-    ├── jumping_spider.h/c  ← Jumping spider enemy: patrol, jump arcs, sea-gap awareness
-    ├── bird.h/c            ← Slow bird enemy: sine-wave sky patrol, animation, render
-    ├── faster_bird.h/c     ← Fast bird enemy: tighter sine-wave, faster animation
-    ├── fish.h/c            ← Fish enemy: jumping water patrol, swim animation
-    ├── faster_fish.h/c     ← Faster fish enemy: aggressive water patrol
-    ├── blue_flame.h/c      ← Blue flame hazard
-    ├── spike.h/c           ← Spike row hazard (floor/ceiling)
-    ├── spike_block.h/c     ← Rail-riding spike block hazard: traversal, free-fall, collision
-    ├── spike_platform.h/c  ← Spiked platform hazard
-    ├── circular_saw.h/c    ← Rotating circular saw hazard
-    ├── axe_trap.h/c        ← Swinging axe trap hazard
-    ├── bouncepad.h/c       ← Shared bouncepad logic
-    ├── bouncepad_small.h/c ← Small bouncepad (low launch)
-    ├── bouncepad_medium.h/c← Medium bouncepad (standard launch)
-    ├── bouncepad_high.h/c  ← High bouncepad (max launch)
-    ├── float_platform.h/c  ← Hovering platform: static, crumble, and rail behaviours
-    ├── bridge.h/c          ← Tiled crumble walkway: init, cascade-fall, render
-    ├── rail.h/c            ← Rail path builder, bitmask tile render, position interpolation
-    ├── vine.h/c            ← Climbable vine: init, render, grab-zone for climbing
-    ├── ladder.h/c          ← Climbable ladder
-    └── rope.h/c            ← Climbable rope
-```
+
+See [Build System](build_system) for Linux and Windows instructions.
