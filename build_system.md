@@ -15,7 +15,16 @@ LIBS    = $(shell sdl2-config --libs) -lSDL2_image -lSDL2_ttf -lSDL2_mixer -lm
 OUTDIR  = out
 TARGET  = $(OUTDIR)/super-mango
 SRCDIR  = src
-SRCS    = $(wildcard $(SRCDIR)/*.c)
+SRCS    = $(wildcard $(SRCDIR)/*.c) \
+          $(wildcard $(SRCDIR)/collectibles/*.c) \
+          $(wildcard $(SRCDIR)/core/*.c) \
+          $(wildcard $(SRCDIR)/effects/*.c) \
+          $(wildcard $(SRCDIR)/entities/*.c) \
+          $(wildcard $(SRCDIR)/hazards/*.c) \
+          $(wildcard $(SRCDIR)/levels/*.c) \
+          $(wildcard $(SRCDIR)/player/*.c) \
+          $(wildcard $(SRCDIR)/screens/*.c) \
+          $(wildcard $(SRCDIR)/surfaces/*.c)
 OBJS    = $(SRCS:.c=.o)
 DEPS    = $(OBJS:.o=.d)
 ```
@@ -28,7 +37,7 @@ DEPS    = $(OBJS:.o=.d)
 | `CFLAGS` | see below | Compiler flags |
 | `LIBS` | see below | Linker flags |
 | `TARGET` | `out/super-mango` | Output binary path |
-| `SRCS` | `src/*.c` | All C source files (auto-discovered) |
+| `SRCS` | `src/*.c + src/**/*.c` | All C source files (auto-discovered from src/ and subdirectories) |
 | `OBJS` | `src/*.o` | Object files, placed next to sources |
 | `DEPS` | `src/*.d` | Auto-generated dependency files (tracks header changes) |
 
@@ -130,8 +139,8 @@ make clean
 ```
 
 Deletes:
-- `src/*.o` -- all object files
-- `src/*.d` -- all generated dependency files
+- `src/*.o` and `src/**/*.o` -- all object files
+- `src/*.d` and `src/**/*.d` -- all generated dependency files
 - `out/` -- the output directory and binary
 
 ---
@@ -202,9 +211,9 @@ Three GitHub Actions workflows handle automated builds:
 
 | Workflow | File | Trigger | Purpose |
 |----------|------|---------|---------|
-| Build Check | `build-check.yml` | Pull requests | Multi-platform build verification (Linux x86_64, macOS arm64, Windows x86_64, WebAssembly) with artifact uploads |
-| Main Release | `main-release.yml` | Push to `main` | Multi-platform build, GitHub Release creation with platform binaries, GitHub Pages deployment of WebAssembly build |
+| Build & Release | `build.yml` | Push to `main`, pull requests | Multi-platform build (Linux x86_64, macOS arm64, Windows x86_64, WebAssembly); on main push: GitHub Release creation + Pages deployment of WebAssembly build |
 | CodeQL | `codeql.yml` | Push/PR to `main`, weekly | Automated code security and quality analysis |
+| Deploy | `deploy.yml` | Push to `main`, manual | Deploys `docs/` to GitHub Pages via actions/deploy-pages |
 
 All workflows install SDL2 dependencies per platform and compile with the project Makefile.
 
@@ -212,12 +221,12 @@ All workflows install SDL2 dependencies per platform and compile with the projec
 
 ## Adding New Source Files
 
-Because the Makefile uses `$(wildcard src/*.c)`, any new `.c` file placed in `src/` is compiled automatically on the next `make` invocation. No Makefile changes required.
+Because the Makefile uses per-subdirectory wildcards, any new `.c` file placed in `src/` or its recognized subdirectories is compiled automatically on the next `make` invocation. No Makefile changes required.
 
 ```sh
-# Example: adding a coin entity
-touch src/coin.c src/coin.h
-make   # coin.c is compiled automatically
+# Example: adding an entity in a subdirectory
+touch src/entities/new_enemy.c src/entities/new_enemy.h
+make   # new_enemy.c is compiled automatically
 ```
 
 See [Developer Guide](developer_guide) for the full new-entity workflow.
@@ -230,43 +239,55 @@ After a successful build:
 
 ```
 out/
-└── super-mango          ← the game binary
+└── super-mango                          ← the game binary
 src/
 ├── main.o
 ├── game.o
-├── player.o
-├── platform.o
-├── water.o
-├── fog.o
-├── parallax.o
-├── hud.o
-├── debug.o
-├── sandbox.o
-├── start_menu.o
-├── coin.o
-├── yellow_star.o
-├── last_star.o
-├── spider.o
-├── jumping_spider.o
-├── bird.o
-├── faster_bird.o
-├── fish.o
-├── faster_fish.o
-├── blue_flame.o
-├── spike.o
-├── spike_block.o
-├── spike_platform.o
-├── circular_saw.o
-├── axe_trap.o
-├── bouncepad.o
-├── bouncepad_small.o
-├── bouncepad_medium.o
-├── bouncepad_high.o
-├── float_platform.o
-├── bridge.o
-├── rail.o
-├── vine.o
-├── ladder.o
-├── rope.o
-└── (plus corresponding .d dependency files)
+├── collectibles/
+│   ├── coin.o
+│   ├── yellow_star.o
+│   └── last_star.o
+├── core/
+│   ├── debug.o
+│   └── entity_utils.o
+├── effects/
+│   ├── fog.o
+│   ├── parallax.o
+│   └── water.o
+├── entities/
+│   ├── spider.o
+│   ├── jumping_spider.o
+│   ├── bird.o
+│   ├── faster_bird.o
+│   ├── fish.o
+│   └── faster_fish.o
+├── hazards/
+│   ├── spike.o
+│   ├── spike_block.o
+│   ├── spike_platform.o
+│   ├── circular_saw.o
+│   ├── axe_trap.o
+│   └── blue_flame.o
+├── levels/
+│   ├── level_01.o
+│   └── level_loader.o
+├── player/
+│   └── player.o
+├── screens/
+│   ├── start_menu.o
+│   ├── sandbox.o
+│   └── hud.o
+└── surfaces/
+    ├── platform.o
+    ├── float_platform.o
+    ├── bridge.o
+    ├── bouncepad.o
+    ├── bouncepad_small.o
+    ├── bouncepad_medium.o
+    ├── bouncepad_high.o
+    ├── rail.o
+    ├── vine.o
+    ├── ladder.o
+    └── rope.o
+(plus corresponding .d dependency files in each directory)
 ```

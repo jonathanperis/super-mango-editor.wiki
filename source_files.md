@@ -8,46 +8,59 @@
 
 ```
 src/
-├── main.c              Entry point -- SDL subsystem lifecycle
-├── game.h              Shared constants + GameState struct (included everywhere)
-├── game.c              Window, renderer, textures, sounds, game loop
-├── player.h / .c       Player input, physics, animation, rendering
-├── sandbox.h / .c      Level layout and entity placement
-├── start_menu.h / .c   Start menu screen with logo
-├── platform.h / .c     One-way platform pillar init and 9-slice rendering
-├── float_platform.h/.c Hovering platform: static, crumble, and rail behaviours
-├── bridge.h / .c       Tiled crumble walkway: init, cascade-fall, render
-├── water.h / .c        Animated water strip: init, scroll, tile render
-├── fog.h / .c          Atmospheric fog overlay: init, slide, spawn, render
-├── parallax.h / .c     Multi-layer scrolling background: init, tiled render, cleanup
-├── hud.h / .c          HUD renderer: hearts, lives counter, score text
-├── debug.h / .c        Debug overlay: FPS counter, collision hitboxes, event log
-├── coin.h / .c         Coin collectible: placement, AABB collection, render
-├── yellow_star.h / .c  Yellow star health pickup
-├── last_star.h / .c    End-of-level star collectible
-├── spider.h / .c       Spider enemy: ground patrol, animation, render
-├── jumping_spider.h/.c Jumping spider: patrol, jump arcs, sea-gap awareness
-├── bird.h / .c         Slow bird enemy: sine-wave sky patrol, animation
-├── faster_bird.h / .c  Fast bird enemy: tighter sine-wave, faster animation
-├── fish.h / .c         Fish enemy: patrol, random jump arcs, render
-├── faster_fish.h / .c  Fast fish enemy: higher jumps, faster patrol
-├── blue_flame.h / .c   Blue flame hazard: erupts from sea gaps, rise/flip/fall cycle
-├── spike.h / .c        Static ground spike hazard rows
-├── spike_block.h / .c  Rail-riding rotating spike hazard
-├── spike_platform.h/.c Elevated spike surface hazard
-├── circular_saw.h / .c Fast rotating patrol saw hazard
-├── axe_trap.h / .c     Swinging/spinning axe hazard
-├── bouncepad.h / .c    Shared bouncepad mechanics (squash/release animation)
-├── bouncepad_small.h/.c Green bouncepad (small jump)
-├── bouncepad_medium.h/.c Wood bouncepad (medium jump)
-├── bouncepad_high.h/.c Red bouncepad (high jump)
-├── rail.h / .c         Rail path builder, bitmask tile render, position interpolation
-├── vine.h / .c         Climbable vine decoration
-├── ladder.h / .c       Climbable ladder decoration
-└── rope.h / .c         Climbable rope decoration
+├── main.c                        Entry point -- SDL subsystem lifecycle
+├── game.h                        Shared constants + GameState struct (included everywhere)
+├── game.c                        Window, renderer, textures, sounds, game loop
+├── collectibles/
+│   ├── coin.h / .c               Coin collectible: placement, AABB collection, render
+│   ├── yellow_star.h / .c        Yellow star health pickup
+│   └── last_star.h / .c          End-of-level star collectible
+├── core/
+│   ├── debug.h / .c              Debug overlay: FPS counter, collision hitboxes, event log
+│   └── entity_utils.h / .c      Shared entity helper functions
+├── effects/
+│   ├── fog.h / .c                Atmospheric fog overlay: init, slide, spawn, render
+│   ├── parallax.h / .c           Multi-layer scrolling background: init, tiled render, cleanup
+│   └── water.h / .c              Animated water strip: init, scroll, tile render
+├── entities/
+│   ├── spider.h / .c             Spider enemy: ground patrol, animation, render
+│   ├── jumping_spider.h / .c     Jumping spider: patrol, jump arcs, sea-gap awareness
+│   ├── bird.h / .c               Slow bird enemy: sine-wave sky patrol, animation
+│   ├── faster_bird.h / .c        Fast bird enemy: tighter sine-wave, faster animation
+│   ├── fish.h / .c               Fish enemy: patrol, random jump arcs, render
+│   └── faster_fish.h / .c        Fast fish enemy: higher jumps, faster patrol
+├── hazards/
+│   ├── spike.h / .c              Static ground spike hazard rows
+│   ├── spike_block.h / .c        Rail-riding rotating spike hazard
+│   ├── spike_platform.h / .c     Elevated spike surface hazard
+│   ├── circular_saw.h / .c       Fast rotating patrol saw hazard
+│   ├── axe_trap.h / .c           Swinging/spinning axe hazard
+│   └── blue_flame.h / .c         Blue flame hazard: erupts from sea gaps, rise/flip/fall cycle
+├── levels/
+│   ├── level.h                   Shared level definitions
+│   ├── level_01.h / .c           Level 1 data
+│   └── level_loader.h / .c       Level loading and switching
+├── player/
+│   └── player.h / .c             Player input, physics, animation, rendering
+├── screens/
+│   ├── start_menu.h / .c         Start menu screen with logo
+│   ├── sandbox.h / .c            Level layout and entity placement
+│   └── hud.h / .c                HUD renderer: hearts, lives counter, score text
+└── surfaces/
+    ├── platform.h / .c           One-way platform pillar init and 9-slice rendering
+    ├── float_platform.h / .c     Hovering platform: static, crumble, and rail behaviours
+    ├── bridge.h / .c             Tiled crumble walkway: init, cascade-fall, render
+    ├── bouncepad.h / .c          Shared bouncepad mechanics (squash/release animation)
+    ├── bouncepad_small.h / .c    Green bouncepad (small jump)
+    ├── bouncepad_medium.h / .c   Wood bouncepad (medium jump)
+    ├── bouncepad_high.h / .c     Red bouncepad (high jump)
+    ├── rail.h / .c               Rail path builder, bitmask tile render, position interpolation
+    ├── vine.h / .c               Climbable vine decoration
+    ├── ladder.h / .c             Climbable ladder decoration
+    └── rope.h / .c               Climbable rope decoration
 ```
 
-Every `.c` file in `src/` is automatically picked up by the Makefile wildcard -- no changes to the build system are needed when adding new source files.
+Every `.c` file in `src/` and its subdirectories is automatically picked up by the Makefile wildcards -- no changes to the build system are needed when adding new source files.
 
 ---
 
@@ -104,38 +117,38 @@ See [Constants Reference](constants_reference) for full details.
 ### Includes
 
 ```c
-#include "player.h"          // Player struct
-#include "platform.h"        // Platform struct + MAX_PLATFORMS
-#include "water.h"           // Water struct
-#include "fog.h"             // FogSystem struct
-#include "spider.h"          // Spider struct + MAX_SPIDERS
-#include "fish.h"            // Fish struct + MAX_FISH
-#include "coin.h"            // Coin struct + MAX_COINS
-#include "vine.h"            // VineDecor struct + MAX_VINES
-#include "bouncepad.h"       // Bouncepad struct (shared mechanics)
-#include "bouncepad_small.h" // Small bouncepad
-#include "bouncepad_medium.h"// Medium bouncepad
-#include "bouncepad_high.h"  // High bouncepad
-#include "hud.h"             // Hud struct
-#include "parallax.h"        // ParallaxSystem
-#include "rail.h"            // Rail, RailTile
-#include "spike_block.h"     // SpikeBlock
-#include "float_platform.h"  // FloatPlatform
-#include "bridge.h"          // Bridge
-#include "jumping_spider.h"  // JumpingSpider
-#include "bird.h"            // Bird
-#include "faster_bird.h"     // FasterBird
-#include "yellow_star.h"     // YellowStar
-#include "axe_trap.h"        // AxeTrap
-#include "circular_saw.h"    // CircularSaw
-#include "blue_flame.h"      // BlueFlame
-#include "ladder.h"          // LadderDecor
-#include "rope.h"            // RopeDecor
-#include "faster_fish.h"     // FasterFish
-#include "last_star.h"       // LastStar
-#include "spike.h"           // SpikeRow
-#include "spike_platform.h"  // SpikePlatform
-#include "debug.h"           // DebugOverlay
+#include "player/player.h"              // Player struct
+#include "surfaces/platform.h"          // Platform struct + MAX_PLATFORMS
+#include "effects/water.h"              // Water struct
+#include "effects/fog.h"                // FogSystem struct
+#include "entities/spider.h"            // Spider struct + MAX_SPIDERS
+#include "entities/fish.h"              // Fish struct + MAX_FISH
+#include "collectibles/coin.h"          // Coin struct + MAX_COINS
+#include "surfaces/vine.h"              // VineDecor struct + MAX_VINES
+#include "surfaces/bouncepad.h"         // Bouncepad struct (shared mechanics)
+#include "surfaces/bouncepad_small.h"   // Small bouncepad
+#include "surfaces/bouncepad_medium.h"  // Medium bouncepad
+#include "surfaces/bouncepad_high.h"    // High bouncepad
+#include "screens/hud.h"                // Hud struct
+#include "effects/parallax.h"           // ParallaxSystem
+#include "surfaces/rail.h"              // Rail, RailTile
+#include "hazards/spike_block.h"        // SpikeBlock
+#include "surfaces/float_platform.h"    // FloatPlatform
+#include "surfaces/bridge.h"            // Bridge
+#include "entities/jumping_spider.h"    // JumpingSpider
+#include "entities/bird.h"              // Bird
+#include "entities/faster_bird.h"       // FasterBird
+#include "collectibles/yellow_star.h"   // YellowStar
+#include "hazards/axe_trap.h"           // AxeTrap
+#include "hazards/circular_saw.h"       // CircularSaw
+#include "hazards/blue_flame.h"         // BlueFlame
+#include "surfaces/ladder.h"            // LadderDecor
+#include "surfaces/rope.h"              // RopeDecor
+#include "entities/faster_fish.h"       // FasterFish
+#include "collectibles/last_star.h"     // LastStar
+#include "hazards/spike.h"              // SpikeRow
+#include "hazards/spike_platform.h"     // SpikePlatform
+#include "core/debug.h"                 // DebugOverlay
 ```
 
 ### Function Declarations
@@ -175,7 +188,7 @@ Frees all resources in reverse init order.
 
 ---
 
-## `player.h` / `player.c`
+## `player/player.h` / `player/player.c`
 
 **Role:** Player character lifecycle. See [Player Module](player_module) for the deep dive.
 
@@ -183,7 +196,7 @@ Frees all resources in reverse init order.
 
 ---
 
-## `sandbox.h` / `sandbox.c`
+## `screens/sandbox.h` / `screens/sandbox.c`
 
 **Role:** Level layout and entity placement. Separates content (WHERE entities are placed) from engine logic (HOW they behave).
 
@@ -193,7 +206,7 @@ Frees all resources in reverse init order.
 
 ---
 
-## `start_menu.h` / `start_menu.c`
+## `screens/start_menu.h` / `screens/start_menu.c`
 
 **Role:** Start menu screen with centred title text and `start_menu_logo.png` logo.
 
@@ -201,137 +214,137 @@ Frees all resources in reverse init order.
 
 ---
 
-## Enemy Modules
+## Enemy Modules (`entities/`)
 
-### `spider.h` / `spider.c`
+### `entities/spider.h` / `entities/spider.c`
 
 Ground-patrol spider enemy with 3-frame walk animation. Reverses at patrol boundaries and respects sea gaps. Asset: `spider.png`.
 
-### `jumping_spider.h` / `jumping_spider.c`
+### `entities/jumping_spider.h` / `entities/jumping_spider.c`
 
 Faster spider variant that periodically jumps in short arcs to clear sea gaps. Asset: `jumping_spider.png`.
 
-### `bird.h` / `bird.c`
+### `entities/bird.h` / `entities/bird.c`
 
 Slow sine-wave sky patrol bird. Asset: `bird.png`.
 
-### `faster_bird.h` / `faster_bird.c`
+### `entities/faster_bird.h` / `entities/faster_bird.c`
 
 Fast aggressive sine-wave sky patrol bird with tighter curves and quicker wing animation. Asset: `faster_bird.png`.
 
-### `fish.h` / `fish.c`
+### `entities/fish.h` / `entities/fish.c`
 
 Jumping water enemy that patrols the bottom lane and leaps on random arcs. Asset: `fish.png`.
 
-### `faster_fish.h` / `faster_fish.c`
+### `entities/faster_fish.h` / `entities/faster_fish.c`
 
 Fast fish variant with higher jumps and faster patrol speed. Asset: `faster_fish.png`.
 
 ---
 
-## Hazard Modules
+## Hazard Modules (`hazards/`)
 
-### `blue_flame.h` / `blue_flame.c`
+### `hazards/blue_flame.h` / `hazards/blue_flame.c`
 
 Erupting fire hazard from sea gaps. Cycles through waiting -> rising -> flipping (180 degree rotation at apex) -> falling. 2-frame animation. Asset: `blue_flame.png`.
 
-### `spike.h` / `spike.c`
+### `hazards/spike.h` / `hazards/spike.c`
 
 Static ground spike rows placed along the floor. Asset: `spike.png`.
 
-### `spike_block.h` / `spike_block.c`
+### `hazards/spike_block.h` / `hazards/spike_block.c`
 
 Rail-riding rotating hazard (360 degrees/s spin). Travels along rail paths, pushes player on collision. Asset: `spike_block.png`.
 
-### `spike_platform.h` / `spike_platform.c`
+### `hazards/spike_platform.h` / `hazards/spike_platform.c`
 
 Elevated spike surface hazard. 3-slice rendered. Asset: `spike_platform.png`.
 
-### `circular_saw.h` / `circular_saw.c`
+### `hazards/circular_saw.h` / `hazards/circular_saw.c`
 
 Fast rotating patrol saw hazard (720 degrees/s). Patrols horizontally. Asset: `circular_saw.png`.
 
-### `axe_trap.h` / `axe_trap.c`
+### `hazards/axe_trap.h` / `hazards/axe_trap.c`
 
 Swinging pendulum or spinning axe hazard. Two behaviour modes: swing (60 degree amplitude) and spin (180 degrees/s). Asset: `axe_trap.png`.
 
 ---
 
-## Collectible Modules
+## Collectible Modules (`collectibles/`)
 
-### `coin.h` / `coin.c`
+### `collectibles/coin.h` / `collectibles/coin.c`
 
 Gold coin collectible. AABB pickup awards 100 points. Every 3 coins restores one heart. Asset: `coin.png`.
 
-### `yellow_star.h` / `yellow_star.c`
+### `collectibles/yellow_star.h` / `collectibles/yellow_star.c`
 
 Yellow star health pickup that restores hearts. Asset: `yellow_star.png`.
 
-### `last_star.h` / `last_star.c`
+### `collectibles/last_star.h` / `collectibles/last_star.c`
 
 End-of-level star collectible. Asset: `last_star.png`.
 
 ---
 
-## Platform Modules
+## Surface Modules (`surfaces/`)
 
-### `platform.h` / `platform.c`
+### `surfaces/platform.h` / `surfaces/platform.c`
 
 One-way pillar platforms built from 9-slice tiled grass blocks. Player can jump through from below and land on top. Asset: `platform.png`.
 
-### `float_platform.h` / `float_platform.c`
+### `surfaces/float_platform.h` / `surfaces/float_platform.c`
 
 Hovering surfaces with three modes: static, crumble (falls after 0.75s), and rail (follows a rail path). 3-slice rendered. Asset: `float_platform.png`.
 
-### `bridge.h` / `bridge.c`
+### `surfaces/bridge.h` / `surfaces/bridge.c`
 
 Tiled crumble walkway. Bricks cascade-fall outward from the player's feet after a short delay. Asset: `bridge.png`.
 
-### `bouncepad.h` / `bouncepad.c`
+### `surfaces/bouncepad.h` / `surfaces/bouncepad.c`
 
 Shared bouncepad mechanics: squash/release 3-frame animation.
 
-### `bouncepad_small.h` / `bouncepad_small.c`
+### `surfaces/bouncepad_small.h` / `surfaces/bouncepad_small.c`
 
 Green bouncepad -- small jump height. Asset: `bouncepad_small.png`.
 
-### `bouncepad_medium.h` / `bouncepad_medium.c`
+### `surfaces/bouncepad_medium.h` / `surfaces/bouncepad_medium.c`
 
 Wood bouncepad -- medium jump height. Asset: `bouncepad_medium.png`.
 
-### `bouncepad_high.h` / `bouncepad_high.c`
+### `surfaces/bouncepad_high.h` / `surfaces/bouncepad_high.c`
 
 Red bouncepad -- high jump height. Asset: `bouncepad_high.png`.
 
----
+### `surfaces/rail.h` / `surfaces/rail.c`
 
-## Decoration Modules
+Rail path system. Builds closed-loop and open-line rail paths from tile definitions. 4x4 bitmask tileset for rendering. Used by spike blocks and float platforms. Asset: `rail.png`.
 
-### `vine.h` / `vine.c`
+### `surfaces/vine.h` / `surfaces/vine.c`
 
 Climbable vine decoration. Player can grab, climb up/down, drift horizontally, and dismount with a jump. Asset: `vine.png`.
 
-### `ladder.h` / `ladder.c`
+### `surfaces/ladder.h` / `surfaces/ladder.c`
 
 Climbable ladder decoration. Same climbing mechanics as vines. Asset: `ladder.png`.
 
-### `rope.h` / `rope.c`
+### `surfaces/rope.h` / `surfaces/rope.c`
 
 Climbable rope decoration. Same climbing mechanics as vines. Asset: `rope.png`.
 
 ---
 
-## Environment Modules
+## Environment Modules (`effects/`)
 
-### `water.h` / `water.c`
+### `effects/water.h` / `effects/water.c`
 
 Animated scrolling water strip at the bottom of the screen. 8 frames tiled seamlessly. Asset: `water.png`.
 
-### `fog.h` / `fog.c`
+### `effects/fog.h` / `effects/fog.c`
 
 Atmospheric fog overlay. Two semi-transparent sky layers slide across the screen with random direction, duration, and fade-in/out. Assets: `fog_background_1.png`, `fog_background_2.png`.
 
-### `parallax.h` / `parallax.c`
+### `effects/parallax.h` / `effects/parallax.c`
 
 Multi-layer scrolling background. 7 layers tiled horizontally, each at a different scroll speed. Assets: `parallax_sky.png`, `parallax_clouds_bg.png`, `parallax_glacial_mountains.png`, `parallax_clouds_mg_1/2/3.png`, `parallax_cloud_lonely.png`.
 
@@ -339,14 +352,26 @@ Multi-layer scrolling background. 7 layers tiled horizontally, each at a differe
 
 ## System Modules
 
-### `rail.h` / `rail.c`
-
-Rail path system. Builds closed-loop and open-line rail paths from tile definitions. 4x4 bitmask tileset for rendering. Used by spike blocks and float platforms. Asset: `rail.png`.
-
-### `hud.h` / `hud.c`
+### `screens/hud.h` / `screens/hud.c`
 
 HUD renderer. Draws heart icons (health), player icon + lives counter, coin icon + score. Assets: `yellow_star.png` (hearts), `hud_coins.png` (coin icon), `player.png` (lives icon), `round9x13.ttf` (font).
 
-### `debug.h` / `debug.c`
+### `core/debug.h` / `core/debug.c`
 
 Debug overlay (activated with `--debug` flag). FPS counter, collision hitbox visualization for all entities, and a scrolling event log.
+
+### `core/entity_utils.h` / `core/entity_utils.c`
+
+Shared entity helper functions used across multiple modules.
+
+### `levels/level.h`
+
+Shared level definitions and constants.
+
+### `levels/level_01.h` / `levels/level_01.c`
+
+Level 1 data definitions.
+
+### `levels/level_loader.h` / `levels/level_loader.c`
+
+Level loading and switching system.

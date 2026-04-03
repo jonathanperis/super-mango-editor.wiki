@@ -64,7 +64,7 @@ entity_animate        -> static helper, called from entity_update
 
 ### Step-by-Step
 
-#### 1. Create the header -- `src/coin.h`
+#### 1. Create the header -- `src/collectibles/coin.h`
 
 ```c
 #pragma once
@@ -83,13 +83,13 @@ void coin_render(Coin *coin, SDL_Renderer *renderer);
 void coin_cleanup(Coin *coin);
 ```
 
-#### 2. Create the implementation -- `src/coin.c`
+#### 2. Create the implementation -- `src/collectibles/coin.c`
 
 ```c
 #include <SDL_image.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "coin.h"
+#include "collectibles/coin.h"
 
 void coin_init(Coin *coin, SDL_Renderer *renderer, float x, float y) {
     coin->texture = IMG_LoadTexture(renderer, "assets/coin.png");
@@ -118,14 +118,14 @@ void coin_cleanup(Coin *coin) {
 }
 ```
 
-The Makefile picks up `coin.c` automatically -- **no Makefile changes needed**.
+The Makefile picks up `coin.c` automatically from the `src/collectibles/` subdirectory -- **no Makefile changes needed**.
 
 #### 3. Add texture to `GameState` in `game.h`
 
 Textures are loaded in `game_init()` and stored in `GameState`. The entity array and count also live in `GameState`:
 
 ```c
-#include "coin.h"
+#include "collectibles/coin.h"
 
 typedef struct {
     // ... existing fields ...
@@ -156,9 +156,9 @@ for (int i = 0; i < gs->coin_count; i++)
     coin_cleanup(&gs->coins[i]);
 ```
 
-#### 5. Place in sandbox -- `src/sandbox.c`
+#### 5. Place in sandbox -- `src/screens/sandbox.c`
 
-Entity spawn positions are defined in `sandbox.c`. Add your entity placements there:
+Entity spawn positions are defined in `screens/sandbox.c`. Add your entity placements there:
 
 ```c
 // In sandbox_init or the appropriate placement function:
@@ -167,9 +167,9 @@ coin_init(&gs->coins[1], gs->tex_coin, 200.0f, 140.0f);
 gs->coin_count = 2;
 ```
 
-#### 6. Add debug hitbox -- `src/debug.c`
+#### 6. Add debug hitbox -- `src/core/debug.c`
 
-Every entity must have hitbox visualization in `debug.c`:
+Every entity must have hitbox visualization in `core/debug.c`:
 
 ```c
 // In debug_render:
@@ -385,9 +385,9 @@ See [Assets](assets) for sprite sheet dimensions and [Player Module](player_modu
 
 ## Checklist: Adding a New Entity
 
-- [ ] Create `src/<entity>.h` with struct and function declarations
-- [ ] Create `src/<entity>.c` with init, update, render, cleanup
-- [ ] Add `#include "<entity>.h"` to `game.h`
+- [ ] Create `src/<category>/<entity>.h` with struct and function declarations (e.g. `src/entities/`, `src/collectibles/`, `src/hazards/`, `src/surfaces/`)
+- [ ] Create `src/<category>/<entity>.c` with init, update, render, cleanup
+- [ ] Add `#include "<category>/<entity>.h"` to `game.h`
 - [ ] Add texture pointer, entity array, and count to `GameState` (by value, not pointer)
 - [ ] Load texture in `game_init` in `game.c`
 - [ ] Call `<entity>_init` in `game_init`
@@ -395,8 +395,8 @@ See [Assets](assets) for sprite sheet dimensions and [Player Module](player_modu
 - [ ] Call `<entity>_render` in `game_loop` render section (correct layer order)
 - [ ] Call `<entity>_cleanup` in `game_cleanup` (before `SDL_DestroyRenderer`)
 - [ ] Set all freed pointers to `NULL`
-- [ ] Place entity spawn positions in `sandbox.c`
-- [ ] Add hitbox visualization in `debug.c`
+- [ ] Place entity spawn positions in `screens/sandbox.c`
+- [ ] Add hitbox visualization in `core/debug.c`
 - [ ] Add `debug_log` calls in `game.c` for significant entity events
 - [ ] Build with `make` -- no Makefile changes needed
 - [ ] Test with `--debug` flag to verify hitboxes render correctly
