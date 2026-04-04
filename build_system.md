@@ -24,7 +24,9 @@ SRCS    = $(wildcard $(SRCDIR)/*.c) \
           $(wildcard $(SRCDIR)/levels/*.c) \
           $(wildcard $(SRCDIR)/player/*.c) \
           $(wildcard $(SRCDIR)/screens/*.c) \
-          $(wildcard $(SRCDIR)/surfaces/*.c)
+          $(wildcard $(SRCDIR)/surfaces/*.c) \
+          $(SRCDIR)/editor/serializer.c \
+          vendor/tomlc17/tomlc17.c
 OBJS    = $(SRCS:.c=.o)
 DEPS    = $(OBJS:.o=.d)
 ```
@@ -92,8 +94,8 @@ make run
 The binary must be run from the **repo root** because asset paths are relative:
 
 ```c
-IMG_LoadTexture(renderer, "assets/parallax_sky.png");
-Mix_LoadWAV("sounds/player_jump.wav");
+IMG_LoadTexture(renderer, "assets/sprites/backgrounds/sky_blue.png");
+Mix_LoadWAV("assets/sounds/player/player_jump.wav");
 ```
 
 ### `make run-debug`
@@ -104,20 +106,36 @@ Builds (if out of date) then runs the binary with the `--debug` flag, which enab
 make run-debug
 ```
 
-### `make run-sandbox`
+### `make run-level LEVEL=path`
 
-Builds (if out of date) then runs the binary with the `--sandbox` flag, which launches the sandbox/level-editor mode for testing entity placement and interactions.
+Builds (if out of date) then runs the binary with the `--level` flag, loading a specific TOML level file.
 
 ```sh
-make run-sandbox
+make run-level LEVEL=src/levels/exported/sandbox_00.toml
 ```
 
-### `make run-sandbox-debug`
+### `make run-level-debug LEVEL=path`
 
-Builds (if out of date) then runs the binary with both `--sandbox` and `--debug` flags, combining sandbox mode with the debug overlay.
+Builds (if out of date) then runs the binary with both `--debug` and `--level` flags, loading a specific TOML level file with the debug overlay enabled.
 
 ```sh
-make run-sandbox-debug
+make run-level-debug LEVEL=src/levels/exported/sandbox_00.toml
+```
+
+### `make editor`
+
+Compiles the standalone level editor into `out/super-mango-editor`. The editor is a separate binary with its own source files in `src/editor/` and the tomlc17 TOML parser from `vendor/tomlc17/`.
+
+```sh
+make editor
+```
+
+### `make run-editor`
+
+Builds the editor (if out of date) then immediately runs it.
+
+```sh
+make run-editor
 ```
 
 ### `make web`
@@ -239,13 +257,14 @@ After a successful build:
 
 ```
 out/
-└── super-mango                          ← the game binary
+├── super-mango                          ← the game binary
+└── super-mango-editor                   ← the editor binary (make editor)
 src/
 ├── main.o
 ├── game.o
 ├── collectibles/
 │   ├── coin.o
-│   ├── yellow_star.o
+│   ├── star_yellow.o
 │   └── last_star.o
 ├── core/
 │   ├── debug.o
@@ -269,25 +288,38 @@ src/
 │   ├── axe_trap.o
 │   └── blue_flame.o
 ├── levels/
-│   ├── level_01.o
 │   └── level_loader.o
 ├── player/
 │   └── player.o
 ├── screens/
 │   ├── start_menu.o
-│   ├── sandbox.o
 │   └── hud.o
-└── surfaces/
-    ├── platform.o
-    ├── float_platform.o
-    ├── bridge.o
-    ├── bouncepad.o
-    ├── bouncepad_small.o
-    ├── bouncepad_medium.o
-    ├── bouncepad_high.o
-    ├── rail.o
-    ├── vine.o
-    ├── ladder.o
-    └── rope.o
+├── surfaces/
+│   ├── platform.o
+│   ├── float_platform.o
+│   ├── bridge.o
+│   ├── bouncepad.o
+│   ├── bouncepad_small.o
+│   ├── bouncepad_medium.o
+│   ├── bouncepad_high.o
+│   ├── rail.o
+│   ├── vine.o
+│   ├── ladder.o
+│   └── rope.o
+├── editor/
+│   ├── canvas.o
+│   ├── editor.o
+│   ├── editor_main.o
+│   ├── exporter.o
+│   ├── file_dialog.o
+│   ├── palette.o
+│   ├── properties.o
+│   ├── serializer.o
+│   ├── tools.o
+│   ├── ui.o
+│   └── undo.o
+vendor/
+└── tomlc17/
+    └── tomlc17.o
 (plus corresponding .d dependency files in each directory)
 ```

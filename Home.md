@@ -15,7 +15,7 @@ Super Mango is a 2D platformer built in C11 with SDL2, designed as an educationa
 | [Player Module](player_module) | Input, physics, animation -- deep dive into `player.c` |
 | [Build System](build_system) | Makefile, compiler flags, build targets, prerequisites |
 | [Assets](assets) | All sprite sheets, tilesets, and fonts in `assets/` |
-| [Sounds](sounds) | All audio files in `sounds/` |
+| [Sounds](sounds) | All audio files in `assets/sounds/` |
 | [Constants Reference](constants_reference) | Every `#define` in `game.h` and entity headers explained |
 | [Developer Guide](developer_guide) | How to add new entities, sound effects, and features |
 
@@ -26,8 +26,9 @@ Super Mango is a 2D platformer built in C11 with SDL2, designed as an educationa
 - 2D side-scrolling platformer with a multi-screen forest stage (1600px world)
 - 32 render layers drawn back-to-front with parallax scrolling background
 - Delta-time physics for frame-rate-independent movement at 60 FPS
-- Six enemy types, six hazard types, collectibles, bouncepads, climbable vines/ladders/ropes
+- Six enemy types, seven hazard types, five collectible types (coin, star_yellow, star_green, star_red, last_star), bouncepads, climbable vines/ladders/ropes, floor gaps
 - Start menu, HUD (hearts/lives/score), lives system, debug overlay
+- Standalone level editor for visual level design, saving/loading TOML level files
 - Keyboard and gamepad (hot-plug) controls
 - Builds natively on macOS, Linux, Windows; WebAssembly via Emscripten
 
@@ -45,7 +46,7 @@ Super Mango is a 2D platformer built in C11 with SDL2, designed as an educationa
 | Logical canvas | 400 x 300 px (2x pixel scale) |
 | Target FPS | 60 |
 | Audio | 44100 Hz, stereo, 16-bit |
-| Libraries | SDL2, SDL2_image, SDL2_ttf, SDL2_mixer |
+| Libraries | SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, tomlc17 (TOML parser) |
 
 ---
 
@@ -55,8 +56,15 @@ Super Mango is a 2D platformer built in C11 with SDL2, designed as an educationa
 # macOS -- install dependencies
 brew install sdl2 sdl2_image sdl2_ttf sdl2_mixer
 
-# Build and run
+# Build and run the game
 make run
+
+# Build and run the level editor
+make editor
+make run-editor
+
+# Run a specific level file
+make run-level LEVEL=path/to/level.toml
 ```
 
 See [Build System](build_system) for Linux and Windows instructions.
