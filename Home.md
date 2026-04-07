@@ -1,4 +1,4 @@
-# super-mango-game
+# super-mango-editor
 
 > 2D side-scrolling platformer written in C using SDL2 -- browser-playable via WebAssembly
 
@@ -32,7 +32,7 @@ Super Mango is a 2D platformer built in C11 with SDL2, designed as an educationa
 - Keyboard and gamepad (hot-plug) controls
 - Builds natively on macOS, Linux, Windows; WebAssembly via Emscripten
 
-**[Play in browser →](https://jonathanperis.github.io/super-mango-game/)**
+**[Play in browser →](https://jonathanperis.github.io/super-mango-editor/)**
 
 ---
 

@@ -215,7 +215,7 @@ pacman -S mingw-w64-ucrt-x86_64-clang \
 3. Build:
 
 ```sh
-cd /c/path/to/super-mango-game
+cd /c/path/to/super-mango-editor
 make
 ```
 
