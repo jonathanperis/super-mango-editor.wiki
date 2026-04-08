@@ -156,16 +156,24 @@ for (int i = 0; i < gs->coin_count; i++)
     coin_cleanup(&gs->coins[i]);
 ```
 
-#### 5. Place in sandbox -- `src/screens/sandbox.c`
+#### 5. Add to a TOML level file
 
-Entity spawn positions are defined in `screens/sandbox.c`. Add your entity placements there:
+Entity spawn positions are defined in TOML level files in the `levels/` directory. Add your entity's array table entry there:
 
-```c
-// In sandbox_init or the appropriate placement function:
-coin_init(&gs->coins[0], gs->tex_coin, 120.0f, 180.0f);
-coin_init(&gs->coins[1], gs->tex_coin, 200.0f, 140.0f);
-gs->coin_count = 2;
+```toml
+# In levels/your_level.toml:
+[[coins]]
+x = 120.0
+y = 180.0
+
+[[coins]]
+x = 200.0
+y = 140.0
 ```
+
+Then extend `level_loader.c` to parse the new array table and call your `_init` function for each entry. See `level_design` for the full TOML schema and [Level Design — TOML Reference](level_design) for placement examples for every entity type.
+
+You can also use the visual level editor (`make run-editor`) to place entities interactively without writing TOML by hand.
 
 #### 6. Add debug hitbox -- `src/core/debug.c`
 
@@ -395,7 +403,7 @@ See [Assets](assets) for sprite sheet dimensions and [Player Module](player_modu
 - [ ] Call `<entity>_render` in `game_loop` render section (correct layer order)
 - [ ] Call `<entity>_cleanup` in `game_cleanup` (before `SDL_DestroyRenderer`)
 - [ ] Set all freed pointers to `NULL`
-- [ ] Place entity spawn positions in `screens/sandbox.c`
+- [ ] Add entity placement to a TOML level file in `levels/` (or use the visual level editor)
 - [ ] Add hitbox visualization in `core/debug.c`
 - [ ] Add `debug_log` calls in `game.c` for significant entity events
 - [ ] Build with `make` -- no Makefile changes needed

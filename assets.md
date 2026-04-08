@@ -35,6 +35,34 @@ assets/
 
 ---
 
+## Per-Level Asset Configuration
+
+Two visual elements are configurable per TOML level file, allowing different themes without changing code:
+
+### Floor Tile
+
+```toml
+floor_tile_path = "assets/sprites/levels/grass_tileset.png"
+```
+
+Any 48×48 PNG tile can be substituted here. The engine 9-slice renders it across `FLOOR_Y` to form the ground.
+
+### Parallax Background Layers
+
+```toml
+[[background_layers]]
+path  = "assets/sprites/backgrounds/sky_blue.png"
+speed = 0.0
+
+[[background_layers]]
+path  = "assets/sprites/backgrounds/glacial_mountains.png"
+speed = 0.2
+```
+
+Layers are drawn in array order (first = furthest back). `speed` is the parallax scroll factor: `0.0` = static sky, `1.0` = locks to camera, `0.1`–`0.5` = typical mid-ground parallax. Up to 8 layers are supported. See [Level Design](level_design) for the full list of available background images and suggested speeds.
+
+---
+
 ## Currently Used Assets
 
 ### Backgrounds — `assets/sprites/backgrounds/`
