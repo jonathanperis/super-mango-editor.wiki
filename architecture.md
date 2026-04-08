@@ -70,7 +70,7 @@ main()
   │     ├── fog_init(&gs.fog, gs.renderer)         (fog_background_1.png, fog_background_2.png)
   │     ├── hud_init(&gs.hud, gs.renderer)
   │     ├── if (debug_mode) debug_init(&gs.debug)
-  │     ├── sandbox_load_level(&gs)                (all entity inits + sea gap positions)
+  │     ├── level_load(&gs, level_path)             (TOML level file → entity inits, sea gaps, backgrounds, music)
   │     ├── hearts/lives/score/score_life_next initialisation
   │     ├── SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) — lazy init, non-fatal
   │     └── scan joysticks for first connected gamepad
@@ -214,7 +214,9 @@ All velocities are expressed in **pixels per second**. Multiplying by `dt` (seco
 | 29 | Player | Animated sprite sheet, drawn on top of environment |
 | 30 | Fog | `fog_background_1.png` / `fog_background_2.png` semi-transparent sliding overlay |
 | 31 | HUD | `hud_render`: hearts, lives, score -- always drawn on top |
-| 32 | Debug | `debug_render`: FPS counter, collision boxes, event log -- when `--debug` active |
+| 32 | Debug | `debug_render`: FPS counter, collision boxes, event log — when `--debug` active |
+
+> **Note:** Additional foreground layers (fog, water overlays) can be added per-level via `[[foreground_layers]]` in the TOML file, adding up to 8 extra layers above the HUD. The base 32 layers are always present.
 
 ---
 
